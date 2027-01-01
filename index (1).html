@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMS611 Systems Analysis and Design revision</title>
+<meta name="description" content="Interactive notes, quizzes with answers and flashcards for IMS611 Systems Analysis and Design.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b1d4f'/%3E%3Cpath d='M6 20h20v6H6z' fill='%23ffe84d'/%3E%3Cpath d='M9 7h14v4H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#210c1b);--ink:light-dark(#2b1023,#f8eaf3);--soft:light-dark(#6d5063,#d3b0c6);
+--blue:light-dark(#6b1d4f,#8a2a68);--link:light-dark(#6b1d4f,#f2a9d3);--tint:light-dark(#f8edf4,#3c1930);--line:light-dark(#dfc6d6,#6a4059);
+--hi:#ffe84d;--hi-ink:#2b1023;--pink:light-dark(#d9ecff,#183a5c);--ok:light-dark(#0b7a4a,#6fe3ae);--okbg:light-dark(#dcf7e9,#0f3f38);--no:light-dark(#b81845,#ff9dba);--nobg:light-dark(#ffe3eb,#4a1838)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.num{font-family:Gabarito,"Trebuchet MS",sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.2vw,3.4rem);font-weight:800;letter-spacing:-.015em}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700}h3{font-size:1.25rem;font-weight:700}
+p{margin:.7em 0;max-width:70ch}a{color:var(--link)}
+.wrap{max-width:1160px;margin:auto;padding-inline:clamp(16px,4vw,36px)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.blue :focus-visible{outline-color:var(--hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;font-size:1.05rem;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}.btn.line{background:none;color:var(--link);border-color:var(--line)}.btn.hi{background:var(--hi);border-color:var(--hi);color:var(--hi-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--soft)}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}
+header b{font:800 1.15rem Gabarito,sans-serif;color:var(--link)}header a{text-decoration:none}
+nav{display:flex}nav a{padding:12px clamp(8px,1.6vw,16px);font-weight:700;color:var(--ink)}
+nav a[aria-current]{box-shadow:inset 0 -5px var(--hi)}
+.blue{background:var(--blue);color:#fff}.blue .muted{color:#f3d5e6}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-block:24px;font-size:.93rem;color:var(--soft)}
+@media(max-width:480px){header b span{display:none}}
+@media print{header,footer,.noprint,aside{display:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="#home"><b>IMS611<span> revision</span></b></a><nav aria-label="Main"><a href="#home">Notes</a><a href="#quiz">Quiz</a><a href="#cards">Cards</a><a href="#calc">Calculations</a></nav></div></header>
+<style>
+/* Home: course map */
+.map{position:relative;height:640px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map svg path{fill:none;stroke:#8f9bff;stroke-width:3}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:330px;text-align:center}
+.core p{margin:12px auto 18px;max-width:30ch}
+.node{position:absolute;transform:translate(-50%,-50%);width:250px;min-height:96px;padding:12px 16px 14px;background:#fff;color:#2b1023;border-radius:8px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.node strong{font:700 1.14rem/1.15 Gabarito,sans-serif}
+.node:hover{background:var(--hi)}
+.node small{font-size:.86rem;color:#64475a}
+.bar{height:7px;background:#ead6e2;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--hi);box-shadow:inset 0 0 0 1px #b39a00;border-radius:4px}
+.node:hover .bar i{background:#6b1d4f;box-shadow:none}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding-block:48px 0}
+.ways p{margin:.5em 0 1em}
+@media(max-width:1000px){.map{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:32px}.map svg{display:none}.core,.node{position:static;transform:none;width:auto}.core{grid-column:1/-1;text-align:left;margin-bottom:12px}.core p{margin-inline:0}.core .row{justify-content:flex-start!important}.ways{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:520px){.map{grid-template-columns:minmax(0,1fr)}.node{min-height:0}}
+.hero{padding-block:44px 40px}.lead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}.lead p{margin:.6em 0 0;font-size:1.12rem;max-width:56ch}
+.phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.phases h2{font-size:1.06rem;padding-bottom:8px;margin-bottom:12px;border-bottom:4px solid var(--hi)}.phases .node{position:static;transform:none;width:auto;min-height:118px;margin-bottom:12px;padding:12px}.phases .node strong{font-size:1.05rem}
+.ways{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:30px}.ways h2{font-size:1.45rem}
+@media(max-width:1000px){.phases{grid-template-columns:repeat(3,minmax(0,1fr))}.ways{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.phases{grid-template-columns:minmax(0,1fr)}.phases .node{min-height:0}.ways{grid-template-columns:minmax(0,1fr)!important}nav a{padding-inline:7px;font-size:.93rem}header .wrap{padding-inline:12px}}
+/* Figures and calculations */
+.xt{padding:12px 18px;border:2px dashed var(--line);border-radius:8px;margin:1em 0;max-width:74ch}
+.fig{margin:1.2em 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:430px;height:auto}.fig text{font:700 15px Gabarito,"Trebuchet MS",sans-serif;fill:var(--ink);text-anchor:middle}.fig text.s{font-size:13px;font-weight:500;fill:var(--soft)}.fig text.ht{fill:var(--hi-ink)}
+.fig .b{fill:var(--bg);stroke:var(--link);stroke-width:2}.fig .hi{fill:var(--hi)}.fig .b.hi+text{fill:var(--hi-ink)}.fig .l{fill:none;stroke:var(--link);stroke-width:2}.fig .cp{stroke-width:4.5}.fig .a{fill:var(--link)}.fig marker{overflow:visible}
+.inst{margin:1.2em 0;max-width:680px}.ir{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.it{position:relative;height:32px}.it span{position:absolute;top:2px;bottom:2px;padding:2px 8px;font-size:.86rem;line-height:24px;white-space:nowrap;overflow:hidden;border-radius:4px}.it .o{background:var(--line)}.it .n{background:var(--hi);color:var(--hi-ink)}
+.num-in{min-height:48px;width:200px;max-width:100%;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}.ans{font-weight:700;padding:0 8px}.ans.ok{color:var(--ok)}.ans.no{color:var(--no)}
+/* Topic */
+.top{padding-block:36px 32px}.top p{margin:.6em 0 0;font-size:1.12rem}
+.cols{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding-top:32px}
+aside{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
+aside a{display:block;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:.97rem;line-height:1.3;border-radius:6px}aside a:hover{background:var(--tint)}aside a.done::after{content:" (done)";color:var(--ok)}
+.tool{position:sticky;top:61px;z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+.sec{padding-block:30px 26px;border-bottom:1px solid var(--line)}
+.sec ul,.sec ol{padding-left:1.3em;max-width:72ch;margin:.7em 0}.sec li{margin:.35em 0}
+mark{background:light-dark(#fff29a,#fff29a00);color:inherit;padding:.05em .18em;border-radius:3px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(prefers-color-scheme:dark){mark{color:var(--hi)}}
+.cover mark{cursor:pointer}.cover mark:not(.show){background:var(--hi);color:transparent;user-select:none}
+.eg,.tip{padding:14px 18px;border-radius:8px;margin:1em 0;max-width:74ch}.eg{background:var(--tint)}.tip{background:var(--pink)}
+.eg b:first-child,.tip b:first-child{font-family:Gabarito,sans-serif}
+.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;font-size:.98rem}th{text-align:left;font-family:Gabarito,sans-serif;border-bottom:3px solid var(--link);padding:8px 14px 8px 0;vertical-align:bottom}td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.chk{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:700}.chk input{width:22px;height:22px;accent-color:#6b1d4f}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr);padding-top:20px;gap:12px}aside{position:static;max-height:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}aside h3{grid-column:1/-1}aside a{min-height:44px}}
+@media(max-width:480px){.tool{gap:8px;flex-wrap:nowrap}.tool .btn{flex:1;padding:8px 6px;font-size:.98rem}}
+@media(max-width:600px){table{font-size:.92rem}td,th{padding-right:10px}}
+/* Sort, written */
+.item{padding:14px 0;border-bottom:1px solid var(--line)}.item p{margin:0 0 8px;font-weight:700}
+.pill{min-height:44px;padding:6px 14px;border:2px solid var(--line);background:none;border-radius:8px;cursor:pointer}.pill:hover{border-color:var(--link)}
+.pill[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}.pill.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+textarea{width:100%;min-height:120px;padding:12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);margin:10px 0;resize:vertical}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:44px}
+/* Quiz, cards */
+.stage{max-width:800px;margin:auto;padding-block:36px}
+fieldset{border:0;padding:0;margin:26px 0}legend{font:700 1.2rem Gabarito,sans-serif;padding:0;margin-bottom:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px;margin:10px 0;border:2px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--link);background:var(--tint)}.opt b{font-family:Gabarito,sans-serif;color:var(--link)}.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.no{border-color:var(--no);background:var(--nobg)}.opt.pick{border-color:var(--link);background:var(--tint)}
+.opt em{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap}.ok em{color:var(--ok)}.no em{color:var(--no)}
+.prog{height:10px;background:var(--tint);border-radius:5px;overflow:hidden;margin:12px 0 28px}.prog i{display:block;height:100%;background:var(--blue)}
+.score{margin:.25em 0 .15em;font:800 clamp(3.4rem,12vw,6rem)/1 Gabarito,sans-serif}
+.res{display:grid;grid-template-columns:minmax(0,1fr) 120px 56px;gap:12px;align-items:center;padding:8px 0}.res .prog{margin:0}
+.card{display:grid;place-items:center;width:100%;min-height:290px;padding:28px;border:0;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer;text-align:center;font:700 clamp(1.5rem,4vw,2.2rem)/1.2 Gabarito,sans-serif}
+.card.back{background:var(--hi);color:var(--hi-ink);font:400 1.25rem/1.5 "Atkinson Hyperlegible",sans-serif}
+</style>
+<main id="app" tabindex="-1" style="outline:0"><div class="wrap" style="padding-block:40px"><h1>IMS611 Systems Analysis and Design</h1><p>Loading your notes. This page needs JavaScript turned on.</p></div></main>
+<footer><div class="wrap">Revision notes for IMS611 Systems Analysis and Design, written as a study summary of the lecture topics, based on Modern Systems Analysis and Design by Valacich and George. Examples, diagrams and questions are original. Parts marked “Note” correct or add to the slides. Your progress is saved only in this browser. <button class="pill" id="reset">Clear my progress</button></div></footer>
+<script>
+/* Notes markup: ==key term==  **bold**  "- " bullet  "1. " numbered  "|" table row  "> " example  "! " exam tip  "+ " correction or extra explanation  "[[NAME]]" figure
+   Questions: [note section, question, [correct, wrong, wrong, wrong], explanation] or [section, statement, true/false, explanation] */
+const TOPICS = [];
+TOPICS.push({
+no:"1", phase:0, title:"The systems development environment", short:"Development environment",
+blurb:"What systems analysis and design is, the SDLC, agile methods, and object-oriented development.",
+take:"The SDLC gives order and control. Agile gives speed and flexibility. Choose the approach that suits the project.",
+notes:[
+["Basic terms",`
+- ==Information systems analysis and design==: the organisational process that a team of business and systems professionals follows to develop and maintain information systems.
+- ==Application software==: software that supports a particular organisational function or process, such as payroll.
+- ==Systems analyst==: the role most responsible for analysing and designing information systems.
+Good analysis and design is driven by three things: ==methodologies, techniques and tools==.
+| Driver | Meaning | Example |
+| Methodology | The overall approach to follow | SDLC, Scrum |
+| Technique | A specific way to do a task | Interviewing, drawing a DFD |
+| Tool | Software that supports the technique | Diagramming software |`],
+["How development changed over time",`
+| Period | Focus |
+| ==1950s== | Efficient processing; automating existing work; machine and assembly language |
+| ==1960s== | Procedural (third-generation) languages; smaller, faster, cheaper computers |
+| ==1970s== | Development became disciplined, like engineering; shift from ==process first to data first== |
+| ==1980s== | Microcomputers; off-the-shelf software; 4GLs (tell the computer ==what to do, not how==) |
+| ==1990s== | ==System integration==; visual programming; relational and object databases; enterprise systems; the Web |
+| ==Present== | Internet, intranets, extranets; ==three-tier design==; wireless access; assembling purchased components |
+**Three-tier design:** ==database server, application server, client== on the user's machine.`],
+["The SDLC and its five phases",`
+[[SDLC]]
+The ==Systems Development Life Cycle (SDLC)== is the traditional methodology for developing, maintaining and replacing information systems. It is ==circular==, can be iterative, and a project can go back to an earlier phase.
+| Phase | What happens | Main deliverable |
+| 1. ==Planning== | Identify and prioritise needs; set the scope | Priorities, work plan, scope, business case (baseline project plan) |
+| 2. ==Analysis== | Study the current system and user requirements, then structure them | Description of current system; recommended alternative |
+| 3. ==Design== | Turn the chosen alternative into logical, then physical, specifications | Detailed specifications; plan to acquire technology |
+| 4. ==Implementation== | Code, test, install and support | Code, documentation, training, support |
+| 5. ==Maintenance== | Repair and improve the system systematically | New versions with updated documentation |
+**Logical design** is ==independent of hardware and software platform==. **Physical design** turns it into ==technology-specific== details.
+The ==evolutionary model== is a spiral version, cycling through the phases at different levels.
+! Learn each phase with its deliverable. "Match the output to the phase" is an easy question to set.`],
+["Problems with the waterfall SDLC",`
+In the ==waterfall== version, one phase must finish before the next begins.
+- It is ==difficult to go back==.
+- ==Changes are expensive==.
+- The role of users is ==narrowly defined==.
+- The focus is on ==deadlines==.
+Wider criticisms of the SDLC: fixed, timed phases do not suit intangible and dynamic work, and it can produce ==too much process and documentation==.
+Current practice blends analysis, design, coding and testing into one repeated process, the ==analyse, design, code, test== loop.`],
+["Agile methodologies",`
+**Three shared principles:** ==adaptive== rather than predictive; ==people== rather than roles; ==self-adaptive processes==.
+**The Agile Manifesto values:**
+| Valued more | Valued less |
+| ==Individuals and interactions== | Processes and tools |
+| ==Working software== | Comprehensive documentation |
+| ==Customer collaboration== | Contract negotiation |
+| ==Responding to change== | Following a plan |
+**Use agile when (Fowler):** requirements are ==unpredictable or dynamic==; developers are ==responsible and motivated==; customers ==understand the process and will get involved==.
+**Three success factors in practice:** ==delivery strategy, agile engineering practices, team capability==.`],
+["Agile and traditional compared",`
+| Factor | Agile | Traditional |
+| ==Size== | Small products and teams | Large products and teams |
+| ==Criticality== | Untested on safety-critical products | Suited to highly critical products |
+| ==Dynamism== | Good in fast-changing environments | Good in stable environments |
+| ==Personnel== | Needs scarce experts all the time | Needs experts mainly at project definition |
+| ==Culture== | Freedom ("thriving on chaos") | Clear roles and procedures ("thriving on order") |
+> A hospital life-support controller suits a traditional approach. A new campus event app with changing ideas suits agile.`],
+["eXtreme Programming",`
+==eXtreme Programming (XP)== uses short, incremental cycles.
+- ==Automated tests== written by the programmers
+- ==Two-person programming teams== (pair programming)
+- Customers ==monitor== the development process
+- Planning, analysis, design and construction are ==fused into one activity==
+- ==Coding and testing== are parts of the same process
+**Advantages of pair programming:** more communication, higher productivity, higher-quality code, and support for the code-and-test discipline.`],
+["Scrum",`
+Started in ==1995 by Sutherland and Schwaber==. The slides call it the most popular agile method (58%).
+**Three roles:** ==product owner, development team, scrum master==.
+**Main unit:** the ==Sprint==, lasting two weeks to a month.
+| Event | Length | Purpose |
+| ==Sprint planning== | 8 hours | What to deliver and how |
+| ==Daily standup== | 15 minutes | Progress in the last 24 hours and what is next |
+| ==Sprint review== | 4 hours | Focus on the ==product== |
+| ==Sprint retrospective== | 3 hours | Focus on ==team performance== |
+| Artifact | Meaning |
+| ==Product backlog== | All potential requirements |
+| ==Sprint backlog== | Only the items for this sprint |
+| ==Increment== | Total of completed backlog items |
+! Review is about the product. Retrospective is about the team.`],
+["Object-oriented analysis and design",`
+==OOAD== is based on ==objects==, not on data or processes alone.
+- ==Object==: combines attributes and the methods that work on them.
+- ==Object class==: a group of objects with the same attributes and behaviours.
+- ==Inheritance==: subclasses receive the properties of their superclass.
+==RUP== is an object-oriented methodology using an iterative, incremental approach. Its four phases: ==inception, elaboration, construction, transition==.
++ The slides write "Relational Unified Process" in places. The correct name, also used in the learning outcomes, is **Rational** Unified Process.`]
+],
+sort:{q:"Which SDLC phase does each activity belong to?",cats:["Planning","Analysis","Design","Implementation","Maintenance"],items:[
+["Deciding the scope of the proposed system",0],["Studying user requirements",1],["Writing platform-independent specifications",2],["Coding and testing programs",3],["Repairing and improving a live system",4],["Developing the baseline project plan",0],["Training users on the new system",3],["Studying the current system closely",1]]},
+quiz:[
+[0,"Who is most responsible for the analysis and design of information systems?",["Systems analyst","Database user","Help desk operator","Chief accountant"],"This is the definition of the systems analyst role."],
+[1,"What change is associated with systems development in the 1970s?",["A shift from process first to data first","A move from websites to mobile devices","The first use of visual programming tools","The wide purchase of cloud software"],"In the 1970s development became more disciplined, and focus moved to data."],
+[1,"Which are the three parts of a three-tier design?",["Database server, application server, client","Planning server, design server, test server","Keyboard, processor, printer","Intranet, extranet, Internet"],"Each part can sit on a different machine."],
+[2,"What is the correct order of the SDLC phases?",["Planning, analysis, design, implementation, maintenance","Analysis, planning, design, maintenance, implementation","Planning, design, analysis, implementation, maintenance","Design, planning, analysis, maintenance, implementation"],"The end of maintenance can lead to a new planning phase."],
+[2,"Which design is independent of any hardware or software platform?",["Logical design","Physical design","Program design","Network design"],"Physical design adds the technology-specific details."],
+[2,"\"Code, documentation, training procedures and support\" are deliverables of which phase?",["Implementation","Analysis","Design","Planning"],"Implementation covers coding, testing, installation and support."],
+[3,"Which is a problem of the traditional waterfall SDLC?",["It is difficult and costly to go back and change","It gives users too much control of every decision","It avoids producing any formal documentation","It cannot be used when a project has a deadline"],"Once a phase ends, returning to it is hard and expensive."],
+[4,"Which pair correctly follows the Agile Manifesto?",["Working software over comprehensive documentation","Following a plan over responding to change","Contract negotiation over customer collaboration","Processes and tools over individuals and interactions"],"The other three are reversed."],
+[4,"According to Fowler, when is an agile process suitable?",["When requirements are unpredictable","When customers refuse to take part","When the product is safety-critical","When the environment is very stable"],"He also lists motivated developers and involved customers."],
+[5,"Traditional methods are better suited than agile to safety-critical products.",true,"Agile is described as untested on safety-critical products."],
+[6,"Which practice belongs to eXtreme Programming?",["Two-person programming teams","Eight separate testing departments","Writing tests only after the release","Keeping customers away from developers"],"XP also uses automated tests and short cycles."],
+[7,"Which Scrum meeting focuses on how the team can perform better?",["Sprint retrospective","Sprint review","Daily standup","Sprint planning"],"The review looks at the product; the retrospective looks at the team."],
+[7,"What is the sprint backlog?",["Items to be addressed in one sprint only","Every potential requirement of the product","A list of bugs found after installation","The total of all work already completed"],"All potential requirements are in the product backlog. Completed work is the increment."],
+[8,"Which are the four phases of RUP?",["Inception, elaboration, construction, transition","Initiating, planning, executing, closing down","Planning, analysis, design, implementation","Direct, parallel, single-location, phased"],"RUP is iterative and object-oriented."]
+],
+written:[
+["Describe the five phases of the SDLC and give one deliverable for each.",["Planning with a deliverable","Analysis with a deliverable","Design, including logical and physical","Implementation with a deliverable","Maintenance with a deliverable"],"Planning identifies and prioritises needs and sets the scope; a deliverable is the baseline project plan. Analysis studies the current system and user requirements; a deliverable is a description of the recommended alternative. Design converts it into logical and then physical specifications; a deliverable is detailed system specifications. Implementation codes, tests, installs and supports the system; deliverables include code, documentation and training. Maintenance repairs and improves the system; a deliverable is a new version with updated documentation. The cycle can return to earlier phases and starts again when the system reaches the end of its useful life."],
+["Compare agile and traditional methodologies using any four factors.",["Size","Criticality","Dynamism","Personnel","Culture","Gives a suitable example"],"Size: agile suits small teams, while traditional methods handle large products and teams. Criticality: agile is untested on safety-critical products, while traditional methods were developed for them. Dynamism: agile works well when requirements change quickly, while detailed up-front plans suit stable environments. Personnel: agile needs experts throughout, while traditional projects need them mostly at the definition stage. For example, a banking core system may use a traditional method, while a new mobile app with unclear requirements may use Scrum."]
+]});
+TOPICS.push({
+no:"2", phase:0, title:"Managing the information systems project", short:"Project management",
+blurb:"The project manager, four project phases, Gantt and network diagrams, PERT and the critical path.",
+take:"Initiate, plan, execute, close down. The critical path decides how soon the project can finish.",
+notes:[
+["Project terms",`
+- ==Project==: a planned set of related activities with an objective, a ==beginning and an end==.
+- ==Project management==: the controlled process of initiating, planning, executing and closing down a project. It helps projects meet ==customer expectations, time and budget==.
+- ==Deliverable==: an end product of an SDLC phase.
+- ==System Service Request (SSR)==: the standard form for requesting or proposing systems work.
+- ==Feasibility study==: decides whether a requested system makes ==economic and operational sense==.`],
+["The project manager",`
+A ==project manager== is a systems analyst with varied skills who is responsible for initiating, planning, executing and closing down the project.
+| Activity | In short |
+| ==Leadership== | Influence others towards a common goal |
+| ==Management== | Use resources well to get the project completed |
+| ==Customer relations== | Make sure deliverables meet expectations |
+| ==Technical problem solving== | Design and sequence activities; make trade-offs |
+| ==Conflict management== | Keep conflict neither too high nor too low |
+| ==Team management== | Build an effective team |
+| ==Risk and change management== | Identify, assess and manage risks and daily changes |`],
+["Phase 1: initiating",`
+==Project initiation== assesses the ==size, scope and complexity== of the project and sets procedures for later work.
+**Six activities:**
+1. Establish the ==initiation team==
+2. Establish a relationship with the ==customer==
+3. Establish the ==initiation plan==
+4. Establish ==management procedures==
+5. Establish the management environment and ==project workbook==
+6. Develop the ==project charter==
+| Document | Purpose |
+| ==Project workbook== | Online repository of all project documents; used for audits, new members, communication and post-project review |
+| ==Project charter== | Short, high-level document for the customer: title, dates, manager, stakeholders, objectives, assumptions, signatures |`],
+["Phase 2: planning",`
+==Project planning== defines clear, separate activities and the work each one needs. Plan in ==more detail for the near future== and less for later stages.
+**Ten activities:**
+1. Describe ==scope, alternatives and feasibility==
+2. Divide the project into ==manageable tasks==
+3. Estimate resources and create a ==resource plan==
+4. Develop a ==preliminary schedule==
+5. Develop a ==communication plan==
+6. Determine ==standards and procedures==
+7. Identify and assess ==risk==
+8. Create a ==preliminary budget==
+9. Develop the ==project scope statement==
+10. Set the ==baseline project plan==
+- ==Work breakdown structure==: dividing the project into tasks and ordering them logically.
+- ==COCOMO== (constructive cost model): estimates cost using historical data plus current and future project characteristics.
+- **Communication plan:** who needs what information, when, in what format, through which medium, and who is responsible.`],
+["Phases 3 and 4: executing and closing down",`
+**==Project execution==** puts the plans into action. Five activities:
+1. Execute the baseline project plan
+2. ==Monitor progress== against the plan
+3. ==Manage changes== to the plan
+4. ==Maintain the project workbook==
+5. ==Communicate the project status==
+**==Project closedown==** brings the project to an end. Three activities:
+1. ==Close down the project==
+2. Conduct ==post-project reviews==
+3. ==Close the customer contract==
+**Team communication:** the project workbook, specification documents and minutes of meetings are ==high formality== and give a ==permanent record==. Hallway discussions and brown bag lunches are ==low formality==.`],
+["Gantt charts and network diagrams",`
+| | Gantt chart | Network diagram |
+| Shows | Each task as a ==horizontal bar== proportional to its time | Tasks as boxes or circles linked by ==arrows== |
+| Best for | ==Durations== and ==time overlap== | ==Dependencies== and sequence |
+| Overlap | Yes | No, but shows ==parallelism== |
+| Slack | Visible as time in the bar area | Shown in the boxes |
+! "Which task must finish first?" needs a network diagram. "Which tasks run at the same time in March?" needs a Gantt chart.`],
+["PERT and the critical path",`
+==PERT== uses three time estimates: optimistic (o), realistic (r) and pessimistic (p).
+**ET = (o + 4r + p) ÷ 6**
+> o = 2, r = 4, p = 12 weeks. ET = (2 + 16 + 12) ÷ 6 = ==5 weeks==.
+- ==Critical path==: the sequence of activities that decides the ==shortest time== to finish the project. Its activities have ==no slack==.
+- ==Slack time==: how long an activity can be delayed ==without delaying the project==. Slack = TL − TE.
+**Steps:**
+1. Work forwards for the ==earliest== completion time (TE). Where paths meet, take the ==largest==.
+2. Work backwards for the ==latest== completion time (TL). Where paths meet, take the ==smallest==.
+3. Slack = TL − TE. Activities with ==zero slack== are on the critical path.
+[[CPM]]
+| Activity | Before it | ET | TE | TL | Slack |
+| A | none | 3 | 3 | 3 | ==0== |
+| B | A | 4 | 7 | 7 | ==0== |
+| C | A | 2 | 5 | 9 | 4 |
+| D | B | 5 | 12 | 12 | ==0== |
+| E | C | 3 | 8 | 12 | 4 |
+| F | D, E | 2 | 14 | 14 | ==0== |
+Critical path: ==A, B, D, F==, taking ==14 weeks==.
++ This worked example was made for these notes. The slides work through the SPTS project (slides 41 to 48), where only activity 5 is off the critical path, with slack of 2.5 weeks. Try both. More practice is on the Calculations page.`],
+["Project management software",`
+Software such as ==Microsoft Project== can:
+- set a project ==start or end date==
+- enter tasks and ==assign relationships==
+- choose a ==scheduling method== and review reports
+It can show the same project as a Gantt chart or a network diagram and compare actual with planned progress.`]
+],
+sort:{q:"Which project phase does each activity belong to?",cats:["Initiating","Planning","Executing","Closing down"],items:[
+["Developing the project charter",0],["Creating a preliminary budget",1],["Monitoring progress against the plan",2],["Conducting post-project reviews",3],["Setting the baseline project plan",1],["Establishing a relationship with the customer",0],["Managing changes to the plan",2],["Closing the customer contract",3]]},
+quiz:[
+[0,"Which form is used to request systems development work?",["System Service Request","Project charter","Baseline project plan","Gantt chart"],"The SSR is the standard form for requesting or proposing work."],
+[0,"What makes a project different from routine work?",["It has a beginning and an end","It needs no objective","It is never given a budget","It is done by one person"],"A project is a planned undertaking with an objective, a start and a finish."],
+[1,"Keeping disagreement in a team neither too high nor too low is:",["Conflict management","Customer relations","Technical problem solving","Leadership"],"Some conflict is healthy; the aim is balance."],
+[2,"Which document is an online repository for all project-related documents?",["Project workbook","Project charter","Scope statement","System Service Request"],"It supports audits, new members and post-project review."],
+[2,"How many activities are in project initiation?",["Six","Three","Five","Ten"],"Initiation 6, planning 10, execution 5, closedown 3."],
+[3,"Dividing a project into manageable tasks in logical order creates a:",["Work breakdown structure","Communication matrix","Project charter","Value chain"],"The tasks can then be scheduled."],
+[3,"Planning detail should be higher for activities that are:",["Happening soon","Far in the future","Already completed","Outside the scope"],"Less is known about later stages, so they are planned in less detail."],
+[4,"Which activity belongs to project execution?",["Managing changes to the baseline plan","Developing the project charter","Closing the customer contract","Creating a preliminary budget"],"Changes are managed while the plan is being carried out."],
+[5,"Which statement is true of network diagrams?",["They show dependencies between tasks","They show tasks as proportional bars","They show clearly which tasks overlap","They cannot show any slack time"],"Bars and overlap belong to the Gantt chart."],
+[6,"An activity has o = 1, r = 5 and p = 9 weeks. What is its expected time?",["5 weeks","15 weeks","6 weeks","4.5 weeks"],"(1 + 20 + 9) ÷ 6 = 30 ÷ 6 = 5."],
+[6,"An activity has TE = 18.5 and TL = 21. What is its slack?",["2.5","39.5","0","18.5"],"Slack = TL − TE = 21 − 18.5 = 2.5, so it is not on the critical path."],
+[6,"Activities on the critical path have:",["No slack time","The lowest cost","The most slack time","No predecessors"],"Any delay to them delays the whole project."],
+[6,"If a non-critical activity is delayed by less than its slack, the project end date changes.",false,"Slack is the delay that can happen without affecting the finish date."]
+],
+written:[
+["Explain the four phases of project management with two activities for each.",["Initiating with two activities","Planning with two activities","Executing with two activities","Closing down with two activities"],"Initiating assesses the size, scope and complexity of the project; activities include establishing the initiation team and developing the project charter. Planning defines the work clearly; activities include dividing the project into manageable tasks and creating a preliminary budget. Executing puts the plan into action; activities include monitoring progress against the baseline plan and managing changes. Closing down ends the project; activities include post-project reviews and closing the customer contract."],
+["Activities: P (4 weeks, no predecessor), Q (3, after P), R (6, after P), S (2, after Q and R). Find the project duration, critical path and slack of Q.",["TE: P 4, Q 7, R 10, S 12","Duration of 12 weeks","Critical path P, R, S","TL of Q is 10","Slack of Q is 3 weeks"],"Forward: P = 4, Q = 4 + 3 = 7, R = 4 + 6 = 10. S starts after both, so take the larger: 10 + 2 = 12. Backward: S = 12, so Q and R must finish by 12 − 2 = 10, and P by 10 − 6 = 4. Slack of Q = 10 − 7 = 3 weeks. P, R and S have zero slack, so the critical path is P, R, S and the project takes 12 weeks."],
+["Differentiate between a Gantt chart and a network diagram.",["Gantt: bars proportional to time","Gantt: shows overlap","Network: nodes and arrows","Network: shows dependencies and parallelism","When to use each"],"A Gantt chart shows each task as a horizontal bar whose length is proportional to its duration, so time overlap is easy to see. A network diagram shows tasks as boxes or circles joined by arrows, so dependencies and sequence are easy to see. It shows parallel tasks but not time overlap. A Gantt chart is useful for reporting progress, while a network diagram is useful for finding the critical path."]
+]});
+TOPICS.push({
+no:"3a", phase:1, title:"Planning: identifying and selecting projects", short:"Selecting projects",
+blurb:"Where projects come from, how they are ranked, and how they link to corporate and IS planning.",
+take:"Choose projects that fit the organisation's mission, objectives and strategy, not only the loudest request.",
+notes:[
+["Three activities of project selection",`
+Identifying and selecting projects is the ==first part of the planning phase==. Requests come from managers who need to replace an ageing system, improve one, or build a new one.
+1. ==Identify== potential projects
+2. ==Classify and rank== projects
+3. ==Select== projects
+**Sources of projects:**
+- ==Top-down==: top management, steering committee
+- ==Bottom-up==: user departments, development group or senior IS manager`],
+["Who selects, and what they focus on",`
+| Selector | Typical projects |
+| ==Top management== | Greater ==strategic focus==, largest size, longest duration, enterprise-wide |
+| ==Steering committee== | ==Cross-functional==, more organisational change, ==formal cost-benefit analysis==, larger and riskier |
+| ==Functional area== | ==Narrow, non-strategic==, faster, fewer users and layers |
+| ==Development group== | ==Integration with existing systems==, fewer delays, less concern with cost-benefit analysis |`],
+["Ranking and choosing",`
+**Six evaluation criteria:**
+- ==Value chain analysis==: how much the activity adds value and cost
+- ==Strategic alignment==: support for long-term goals
+- ==Potential benefits==: profit, customer service, and how long they last
+- ==Resource availability==
+- ==Project size and duration==
+- ==Technical difficulty and risks==
+==Value chain analysis== studies where an organisation's activities add value to products or services and what they cost, often compared with other organisations.
+**Possible decisions:** accept, reject, delay, refocus, end-user development, or proof of concept.
+**Weighted multicriteria analysis:** score = ==weight × rating==, then add up. The highest total is preferred.
+| Criterion | Weight | Option X | Option Y |
+| Ease of use | 50 | 4 (200) | 3 (150) |
+| Cost | 30 | 2 (60) | 5 (150) |
+| Support | 20 | 3 (60) | 4 (80) |
+| **Total** | 100 | 320 | ==380== |
+Option Y is preferred.
+The deliverable is a ==schedule of specific projects==. With ==incremental commitment==, the project is reviewed after each phase and continuing it must be ==justified again==.
++ The weighted table above is a new example. The slides' version is on Topic 3a, slide 13.`],
+["Corporate strategic planning",`
+==Corporate strategic planning== is the ongoing process that defines the ==mission, objectives and strategies== of an organisation.
+**Three steps:** ==current enterprise, future enterprise, strategic plan==.
+- ==Mission statement==: what business the company is in.
+- ==Objective statements==: qualitative and quantitative goals for a desired future position.
+| Competitive strategy | Compete by |
+| ==Low-cost producer== | Price |
+| ==Product differentiation== | A valued feature such as quality or style |
+| ==Product focus or niche== | Low cost or differentiation in a ==narrow market== |`],
+["Information systems planning",`
+==Information systems planning (ISP)== is an orderly way to assess information needs and define the systems, databases and technologies that best meet them.
+**Three steps:** current situation, future situation, ==schedule of projects==. These run parallel to the corporate planning steps.
+| Approach | Starts from | Notes |
+| ==Top-down== | The information needs of the ==whole organisation== | Broader perspective, improved integration, improved management support, better understanding |
+| ==Bottom-up== | Operational ==problems or opportunities== | Identifies projects from everyday business needs |
+**Why better planning is needed:** rising IS cost, no cross-organisational systems, strategic problems not addressed, data redundancy and poor quality, high maintenance cost, and ==backlogs of three years or more==.`],
+["Planning matrices and affinity clustering",`
+Planning matrices relate two things, for example ==function-to-data entity==, location-to-function, process-to-information system or function-to-objective.
+==Affinity clustering== arranges matrix information so that items with something in common are ==placed next to each other==. ==Affinity== means how much they have in common.
+> In a function-to-data entity matrix, Sales and Marketing both use CUSTOMER data, so their rows are placed side by side.`],
+["Electronic commerce",`
+- ==Electronic commerce==: Internet-based communication to support government, business and consumer activities.
+- ==Internet of Things (IoT)==: physical objects with an Internet address and connectivity.
+| Model | Meaning |
+| ==B2C== | Business to consumer, such as an online shop |
+| ==B2B== | Business to business |
+| ==B2E== | Business to employee, such as an intranet |
+| C2C, C2B | Consumer to consumer; consumer to business |
+| B2G, G2B, G2C | Business and government; government to citizen |
+| T2T | Thing to thing |
+**Unknowns when designing Internet applications:** the ==user== (who, where, skills), ==connection speed==, and ==access method== (device).`]
+],
+sort:{q:"Who is most likely to select this kind of project?",cats:["Top management","Steering committee","Functional area","Development group"],items:[
+["Enterprise-wide, largest project size",0],["Cross-functional with formal cost-benefit analysis",1],["Narrow focus with few users",2],["Integration with existing systems",3],["Greatest strategic focus",0],["Faster development in one department",2],["Less concern with cost-benefit analysis",3],["Larger, riskier projects with much change",1]]},
+quiz:[
+[0,"Which source of projects is bottom-up?",["User departments","Steering committee","Top management","Board of directors"],"User departments and development groups are bottom-up sources."],
+[1,"Projects chosen by a steering committee usually have a:",["Cross-functional focus","Narrow departmental focus","Very short duration","Low level of risk"],"They also involve formal cost-benefit analysis."],
+[1,"Less concern with cost-benefit analysis is typical of selection by:",["The development group","Top management","The steering committee","The customers"],"The development group focuses on integration with existing systems."],
+[2,"The extent to which a project supports long-term goals is called:",["Strategic alignment","Resource availability","Technical difficulty","Affinity clustering"],"It is one of six evaluation criteria."],
+[2,"A criterion has weight 18 and an option is rated 5. What is its score?",["90","23","3.6","13"],"Score = weight × rating = 18 × 5."],
+[2,"Reviewing a project after each phase and justifying it again is called:",["Incremental commitment","Value chain analysis","Bottom-up planning","Functional decomposition"],"It avoids continuing a project only because it has started."],
+[3,"Which statement makes clear what business a company is in?",["Mission statement","Objective statement","Scope statement","Problem statement"],"Objective statements describe the goals for a desired future."],
+[3,"A company sells only luxury camping gear to serious climbers. Its strategy is:",["Product focus or niche","Low-cost producer","Top-down planning","Incremental commitment"],"It targets a narrow market."],
+[4,"What is the last step of information systems planning?",["Schedule of projects","Current situation","Future situation","Strategic plan"],"The strategic plan is the last step of corporate planning."],
+[4,"Which is an advantage of top-down planning?",["Improved integration","Faster solutions to small daily problems","No need for management support","Focus on a single operational issue"],"Others: broader perspective, management support, better understanding."],
+[5,"Arranging a matrix so that similar items sit next to each other is:",["Affinity clustering","Weighted scoring","Normalization","Prototyping"],"Affinity is the extent to which items have things in common."],
+[6,"An organisation's internal portal for staff leave is an example of:",["B2E","B2C","C2C","G2C"],"Business-to-employee applications serve staff, usually on an intranet."],
+[6,"Which is one of the three unknowns when designing Internet applications?",["Connection speed","Company mission","Number of competitors","Age of the server room"],"The three are user, connection speed and access method."]
+],
+written:[
+["Compare top-down and bottom-up information systems planning.",["Definition of top-down","Advantages of top-down","Definition of bottom-up","A strength or limit of bottom-up","An example"],"Top-down planning tries to understand the information needs of the whole organisation first. Its advantages are a broader perspective, improved integration, improved management support and better understanding. Bottom-up planning identifies projects by solving operational problems or using business opportunities. It responds to real daily needs, but projects may not integrate well. For example, top-down planning may lead to one customer database for the whole company, while bottom-up planning may start with the sales team asking for a faster order form."],
+["Explain four criteria for classifying and ranking projects.",["Any four of: value chain analysis, strategic alignment, potential benefits, resource availability, size and duration, technical difficulty and risks","Explanation of each","Example or link to selection"],"Strategic alignment looks at how far the project supports long-term goals. Potential benefits consider improvements in profit or customer service and how long they will last. Resource availability considers the type and amount of resources needed and whether they exist. Technical difficulty and risks considers how hard it is to finish within time and resource limits. An organisation can weight these criteria, rate each project and compare the totals."]
+]});
+
+TOPICS.push({
+no:"3b", phase:1, title:"Planning: initiating and planning projects", short:"Feasibility and the plan",
+blurb:"Feasibility, costs and benefits, time value of money, the baseline project plan and walk-throughs.",
+take:"Before building, prove that the project is worth it, possible, and supported. Record it in the baseline project plan.",
+notes:[
+["Deliverables of initiation and planning",`
+Three questions decide how this phase is run: ==how much effort== to spend, ==who is responsible==, and ==why it is challenging==.
+| Deliverable | Meaning |
+| ==Business case== | Justification for the system: tangible and intangible costs and benefits, plus technical and organisational feasibility |
+| ==Baseline Project Plan (BPP)== | Main deliverable: best estimate of ==scope, benefits, costs, risks and resources== |
+| ==Project Scope Statement (PSS)== | Prepared ==for the customer==: what will be delivered and the work required, at a high level |`],
+["Six types of feasibility",`
+| Type | Question |
+| ==Economic== | Do the financial benefits outweigh the costs? |
+| ==Technical== | Can our organisation build it? |
+| ==Operational== | Does it solve the business problem or use the opportunity? |
+| ==Schedule== | Can it meet deadlines and time limits? |
+| ==Legal and contractual== | Are there legal or contract consequences? |
+| ==Political== | How do key stakeholders view it? |
+> For an online store: open all day every day (operational), staff need new skills (technical), must launch by the first quarter (schedule), credit card fraud (legal), existing sales channel loses business (political).
+! Memory aid: **E**very **T**eam **O**ught to **S**tudy **L**aw and **P**olitics.`],
+["Benefits and costs",`
+| | Tangible | Intangible |
+| ==Benefits== | Measured in money with certainty: ==cost reduction, error reduction, faster activity, more sales== | Hard to measure: ==better decisions, timely information, employee morale, competitive necessity== |
+| ==Costs== | Measured in money: ==hardware, salaries, training== | Hard to measure: ==loss of customer goodwill, lower morale== |
+| Cost over time | Meaning | Example |
+| ==One-time== | Start-up and development | New hardware, site design |
+| ==Recurring== | Ongoing use and growth | Maintenance, data storage, leases, supplies |
+==Total cost of ownership (TCO)== = cost of ==acquiring== the system plus its ongoing ==use and maintenance==.
+Cost groups: ==procurement, project, start-up, operating==.
+**Better estimates:** clear guidelines, experienced estimators, shared responsibility, historical data, regular updates, and recording differences.`],
+["Time value of money",`
+==Time value of money (TVM)==: money available today is worth more than the same amount later.
+- ==Discount rate (i)==: the rate used to work out the present value of future cash.
+- ==Present value==: today's value of a future amount.
+**PV = Y × 1 ÷ (1 + i)ⁿ**
+> RM1,500 received in 2 years at 10%: 1,500 × 1 ÷ 1.21 = ==RM1,239.67== today.
+| Technique | What it tells you |
+| ==NPV== | Present value of benefits minus present value of costs. Positive means worthwhile. |
+| ==ROI== | Overall NPV ÷ NPV of all costs |
+| ==Break-even analysis== | When benefits equal costs |
+**Break-even ratio = (yearly NPV cash flow − overall NPV cash flow) ÷ yearly NPV cash flow**, using the ==first year the overall figure is positive==.
+> Year 3 yearly cash flow is 50,000 and overall cash flow is 20,000, the first positive year. Ratio = (50,000 − 20,000) ÷ 50,000 = 0.6. Break-even is at ==2.6 years==.
+! Use the year before the first positive year as the whole number, then add the ratio.`],
+["Technical feasibility and risk",`
+**Four risk factor groups:** ==project size, project structure, development group, user group==.
+- Larger projects are riskier than small ones.
+- Unclear or unstructured requirements are riskier than well-structured ones.
+- Familiar technology is ==less risky== than new technology.
+- Users who know the development process reduce risk.
+| | Low structure | High structure |
+| Familiar, large | Low risk, easily mismanaged | Low risk |
+| Familiar, small | Very low risk, easily mismanaged | Very low risk |
+| Unfamiliar, large | ==Very high risk== | Medium risk |
+| Unfamiliar, small | High risk | Medium-low risk |
+**If risks are ignored:** expected benefits are missed, cost and time estimates are wrong, performance is poor, and integration with existing systems fails.`],
+["The baseline project plan",`
+Four sections:
+1. ==Introduction==: overview, ==scope== and recommended action
+2. ==System description==: alternative solutions and the selected one
+3. ==Feasibility assessment==: economic, technical, operational, legal, political, schedule
+4. ==Management issues==: team, communication plan, standards and other topics
+**Scope depends on:** organisational units affected, current systems that interact or change, people affected, and the range of system capabilities.
++ The slides call section 2 "System Definition" on one slide and "System Description" in the outline. They are the same section.`],
+["Structured walk-through",`
+A ==walk-through== is a ==peer group review== of any product created during development. It is ==not rigid, formal or long==.
+| Role | Job |
+| ==Coordinator== | Plans and runs the meeting |
+| ==Presenter== | Explains the work product |
+| ==User== | Checks it meets user needs |
+| ==Secretary== | Takes notes |
+| ==Standards bearer== | Checks it follows technical standards |
+| ==Maintenance oracle== | Checks it can be maintained later |
+It can review the BPP, specifications, designs, code, test procedures, manuals and documentation.`],
+["Effective presentations",`
+- **Planning:** know the ==audience, message and environment==.
+- **Design:** organise the sequence, keep it simple, be consistent, use variety, do not rely only on the spell checker, use effects sparingly, use handouts at the right time, and have a clear ==beginning and end==.
+- **Delivery:** ==practise==, arrive early, learn the special keys, have a ==backup plan==, deliver effectively, and look professional.`]
+],
+sort:{q:"Which type of feasibility does each concern test?",cats:["Economic","Technical","Operational","Schedule","Legal","Political"],items:[
+["Benefits must exceed costs",0],["Programmers have never used this platform",1],["Will it really solve the ordering problem?",2],["It must go live before registration opens",3],["Contract terms with a software vendor",4],["A department head opposes the system",5],["Return on investment is calculated",0],["Customer data privacy obligations",4]]},
+quiz:[
+[0,"What is the major deliverable of project initiation and planning?",["Baseline project plan","System Service Request","Entity-relationship diagram","Test case form"],"The BPP holds the best estimate of scope, benefits, costs, risks and resources."],
+[1,"Assessing whether the organisation has the ability to build the system is:",["Technical feasibility","Operational feasibility","Political feasibility","Economic feasibility"],"Operational feasibility asks whether the system solves the problem."],
+[1,"How key stakeholders view the proposed system is a question of:",["Political feasibility","Legal feasibility","Schedule feasibility","Technical feasibility"],"Support or resistance from stakeholders can decide the result."],
+[2,"Which is an intangible benefit?",["Faster, better decision making","RM20,000 lower printing cost","Two fewer data entry salaries","RM5,000 extra monthly sales"],"The others can be measured in money with certainty."],
+[2,"Which is a recurring cost?",["Application software maintenance","Initial site design","First purchase of servers","System start-up training"],"Recurring costs come from ongoing use and growth."],
+[2,"TCO includes:",["Acquisition plus ongoing use and maintenance","Only the purchase price of the hardware","Only the salaries of the project team","Acquisition minus expected tangible benefits"],"It covers the whole cost of owning and operating the system."],
+[3,"What is the present value of RM1,100 received in one year at a 10% discount rate?",["RM1,000","RM1,210","RM990","RM1,100"],"1,100 ÷ 1.10 = 1,000."],
+[3,"Year 4 is the first year with positive overall cash flow. The break-even ratio is 0.3. When is break-even?",["3.3 years","4.3 years","3.7 years","0.3 years"],"Add the ratio to the year before the first positive year: 3 + 0.3."],
+[3,"Which technique finds when benefits equal costs?",["Break-even analysis","Net present value","Value chain analysis","Risk assessment"],"NPV gives the value of the project; break-even gives the time."],
+[4,"Which project has the highest risk?",["Large, low structure, unfamiliar technology","Small, high structure, familiar technology","Large, high structure, familiar technology","Small, high structure, unfamiliar technology"],"All three conditions increase risk."],
+[5,"The definition of project scope appears in which section of the BPP?",["Introduction","Management issues","Feasibility assessment","System description"],"The introduction gives the overview, scope and recommended action."],
+[6,"In a walk-through, who checks how easy the work will be to maintain?",["Maintenance oracle","Standards bearer","Presenter","Secretary"],"The standards bearer checks that standards are followed."],
+[6,"A structured walk-through is a long and strictly formal inspection.",false,"It is a peer review that is not rigid, formal or long."]
+],
+written:[
+["Explain the six categories of project feasibility using an online clinic booking system.",["Economic","Technical","Operational","Schedule","Legal and contractual","Political","Applied to the scenario"],"Economic: compare development and hosting costs with savings in staff time. Technical: check whether the team can build a secure web system. Operational: check whether it will really reduce queues and phone calls. Schedule: check whether it can be ready before the clinic's planned opening date. Legal and contractual: patient data must be protected, and vendor contracts reviewed. Political: check whether doctors and counter staff support the change."],
+["Distinguish tangible from intangible, and one-time from recurring, costs.",["Tangible cost with example","Intangible cost with example","One-time cost with example","Recurring cost with example"],"Tangible costs can be measured in money with certainty, such as hardware and salaries. Intangible costs are difficult to measure, such as lower employee morale or loss of customer goodwill. One-time costs occur at start-up or development, such as buying servers. Recurring costs continue while the system is used, such as maintenance, data storage and supplies. A purchase can be both tangible and one-time, because the two classifications describe different things."],
+["A project has overall NPV of RM60,000 and NPV of all costs of RM240,000. Calculate ROI and comment.",["ROI formula","60,000 ÷ 240,000 = 0.25","Interpretation: 25%","Comment that NPV is positive","Mentions other feasibility factors"],"ROI = overall NPV ÷ NPV of all costs = 60,000 ÷ 240,000 = 0.25, or 25%. The NPV is positive, so benefits exceed costs in today's money and the project is economically feasible. Management should still compare it with other projects and consider technical, operational, schedule, legal and political feasibility."]
+]});
+TOPICS.push({
+no:"4a", phase:2, title:"Analysis: determining system requirements", short:"Determining requirements",
+blurb:"Interviews, observation, documents, JAD, prototyping, BPR and agile requirements.",
+take:"Use more than one method. What people say, what they do and what documents show are often different.",
+notes:[
+["The analyst and the analysis phase",`
+Analysis has two parts: ==requirements determination== (find out) and ==requirements structuring== (organise and model).
+**Five characteristics of a good analyst:**
+- ==Impertinence==: question everything
+- ==Impartiality==: consider all issues to find the best solution
+- ==Relax constraints==: assume anything is possible, then remove what is not feasible
+- ==Attention to detail==: every fact must fit with the others
+- ==Reframing==: look at the organisation in new ways
+**Deliverables:** information from people (transcripts, notes, minutes), ==existing written information== (forms, reports, manuals, job descriptions), and ==computer-based information== (JAD results, system reports, prototype displays).`],
+["Interviews",`
+**Guidelines:** plan (appointment, priming questions, agenda); ==listen carefully and take notes==; ==review notes within 48 hours==; seek ==diverse views==; do not suggest a right or wrong answer; do not promise features.
+| Question type | Meaning | Example |
+| ==Open-ended== | No fixed answers; explores | What problems do you face with the current system? |
+| ==Closed-ended== | Choose from given answers; quick and easy to compare | How often do you use it: daily, weekly or monthly? |
+| | Individual | Group |
+| Strength | Detailed personal views | ==Better use of time; synergy== as people hear each other |
+| Weakness | Contradictions must be reconciled; needs follow-ups | ==Difficult to schedule== |
+==Nominal Group Technique (NGT)==: members ==generate ideas alone first==, then pool and prioritise them with a trained ==facilitator==.`],
+["Observation and document analysis",`
+| | Observation | Document analysis |
+| Richness of information | ==High== | Low, and may be old |
+| Time and cost | Can be high | ==Low to moderate== |
+| Follow-up questions | Good | Limited to whether the author is available |
+| Main weakness | People ==change behaviour when watched==; only a snapshot | Documents may be ==biased or outdated== |
+**Four kinds of document:** ==written work procedures, forms, reports, and documents that describe the current system==.
+- ==Formal system==: how documents say the work is done.
+- ==Informal system==: how the work is ==really== done.
+> The manual says leave forms need two signatures, but staff accept a WhatsApp approval. The second is the informal system.`],
+["Joint Application Design (JAD)",`
+==JAD== brings users, managers and analysts together in ==intensive meetings over several days== to specify or review requirements. ==IBM started it in the late 1970s==.
+**Purpose:** collect requirements ==at the same time from all key people== and resolve conflicts.
+| Participant | Role |
+| ==Session leader== | Plans and runs the session |
+| ==Users== | Key users of the system |
+| ==Managers== | Managers of the work groups |
+| ==Sponsor== | High-level executive |
+| ==Systems analysts== | Learn from the discussion |
+| ==Scribe== | Takes detailed notes |
+| ==IS staff== | Programmers, database analysts and others |
+**Result:** documents describing the ==existing system== and the ==features of the proposed system==.`],
+["Prototyping",`
+==Prototyping== quickly turns basic requirements into a ==working, limited version== that is revised with users again and again.
+| Type | What happens to it |
+| ==Evolutionary== | Grows and ==becomes the production system== |
+| ==Throwaway== | A quick mock-up that is ==not kept== |
+**Most useful when:** requirements are ==unclear==; there are ==few users==; designs are ==complex==; there were ==communication problems== before; tools and data are ready.
+**Drawbacks:** little formal documentation, hard to adapt to other users, often built as a stand-alone, and ==SDLC checks are bypassed==.`],
+["Business process reengineering",`
+==BPR== is the search for, and implementation of, ==radical change== in business processes to achieve ==breakthrough improvement==.
+**Goals:** reorganise data flow to remove unnecessary steps, combine separate steps, and respond better to change.
+==Key business processes== are structured, measured activities that produce a specific output for a customer or market.
+**Choose what to reengineer by:** ==importance== of the activity, ==feasibility== of changing it, and ==level of dysfunction==.
+==Disruptive technologies== allow organisations to break long-held business rules.
+| Old rule | Technology that breaks it |
+| Information appears in one place at a time | ==Distributed databases== |
+| Managers make all decisions | ==Decision-support tools== |
+| Field staff need an office | ==Wireless communication and portable computers== |
+| You must find out where things are | ==Automatic identification and tracking== |`],
+["Requirements in agile projects",`
+- ==Continual user involvement== through repeated analyse, design, code and test cycles.
+- ==Agile usage-centred design==: focuses on ==user roles, goals and tasks==. Steps in brief: gather the group, vent about the current system, identify roles, list tasks on cards, group the cards, describe each task, sketch a ==paper prototype==, then test it in a user role.
+- ==The planning game== (XP): a structured way to maximise interaction between those who ==use== the system and those who ==build== it.
++ In XP the planning game has three stages: exploration, commitment and steering. The slides show these only in a picture (slide 41).`],
+["E-commerce requirements: the WebStore",`
+For Pine Valley Furniture's WebStore, the team looked at:
+- ==Layout and navigation==: consistent menu and logo, lightweight graphics, text over graphics, every section reachable, users always know where they are
+- ==WebStore and site management capabilities==
+- ==Customer and inventory information==
+- ==Prototype stages==: 1. basic functionality; 2. look and feel; 3. staging or pre-production`]
+],
+sort:{q:"Which requirements method fits best?",cats:["Interview","Observation","Documents","JAD","Prototype"],items:[
+["Asking one manager about future needs",0],["Watching clerks process real orders",1],["Studying forms and procedure manuals",2],["All key people meet for several days",3],["Showing a working limited version to users",4],["A scribe and session leader are present",3],["Discovering how staff really work",1],["Reviewing old reports and job descriptions",2]]},
+quiz:[
+[0,"Which characteristic means questioning everything?",["Impertinence","Impartiality","Reframing","Attention to detail"],"Impartiality means considering all issues fairly."],
+[0,"What are the two subphases of analysis?",["Requirements determination and structuring","Logical design and physical design","Coding and system testing","Project initiation and closedown"],"First find out the requirements, then structure them."],
+[1,"Within how long should interview notes be reviewed?",["48 hours","One week","Two weeks","24 minutes"],"Review them while the interview is still fresh."],
+[1,"\"Which payment method do you use: card, cash or e-wallet?\" is a:",["Closed-ended question","Open-ended question","Priming question","Leading question"],"The respondent chooses from given answers."],
+[1,"In the nominal group technique, members begin by:",["Generating ideas alone","Debating in one big group","Voting on a final design","Writing program code"],"Ideas are pooled later with a trained facilitator."],
+[2,"What is the main weakness of direct observation?",["People may change behaviour when watched","It gives very little information of any kind","It can be done only after installation","It relies on the author of a document"],"It also gives only a snapshot of the work."],
+[2,"The way a system actually works, compared with the official documents, is the:",["Informal system","Formal system","Logical system","Legacy system"],"The formal system is the official, documented way."],
+[3,"What is the primary purpose of JAD?",["Collect requirements at once from key people","Train end users to operate the new system","Test the program code for language errors","Negotiate the final price with the vendors"],"It also helps resolve conflicts."],
+[3,"Who makes detailed notes in a JAD session?",["Scribe","Sponsor","Session leader","User"],"The session leader plans and runs the session."],
+[4,"A prototype that becomes the actual production system is:",["Evolutionary","Throwaway","Nominal","Informal"],"A throwaway prototype is not preserved."],
+[4,"When is prototyping most useful?",["When user requirements are not clear","When there are thousands of varied users","When full formal documentation is the goal","When no tools are available to build it"],"A concrete version helps users express what they need."],
+[5,"BPR aims for:",["Radical change and breakthrough improvement","Small weekly corrections to program code","Keeping every present process unchanged","Lower prices from the hardware suppliers"],"It is about radical redesign, not small fixes."],
+[5,"Which technology breaks the rule \"information can appear in only one place at a time\"?",["Distributed databases","Decision-support tools","Portable computers","Automatic tracking"],"Distributed databases allow information to be shared."],
+[7,"Full credit card integration is added in which WebStore stage?",["Stage 3, staging","Stage 1, basic functionality","Stage 2, look and feel","Before stage 1"],"Stage 1 only simulates a credit card transaction."]
+],
+written:[
+["Compare interviews and observation as methods of determining requirements.",["How interviews work","Strength and weakness of interviews","How observation works","Strength and weakness of observation","Suggests using both"],"In interviews, the analyst asks users about current operations and future needs. They allow probing and give opinions, but answers can be biased or contradictory and take time. In observation, the analyst watches people do their jobs. It can be more accurate because it shows what people really do, but they may behave differently when watched, and it gives only a snapshot. Using both helps the analyst compare what people say with what they do."],
+["Explain JAD, its participants and its advantages.",["Definition","Origin: IBM, late 1970s","At least four participants with roles","Advantages: simultaneous collection, conflict resolution","Result of the session"],"JAD is a structured process in which users, managers and analysts work together in intensive meetings over several days to specify or review requirements. IBM started it in the late 1970s. The session leader plans and runs the meeting, users describe their needs, managers give the organisational view, the sponsor gives high-level support, and the scribe takes detailed notes. Its advantages are that requirements are collected at once from key people and conflicts can be resolved immediately. The result is documentation of the existing system and features of the proposed system."],
+["Discuss when prototyping is useful and its drawbacks.",["Definition","Evolutionary and throwaway","At least three suitable situations","At least three drawbacks"],"Prototyping turns basic requirements into a working but limited version that users test and refine. An evolutionary prototype becomes the final system, while a throwaway prototype is discarded. It is useful when requirements are unclear, when few users are involved, when designs are complex, and when communication was a problem before. Its drawbacks are weak formal documentation, difficulty adapting it to other users, and bypassing SDLC checks. It should therefore be supported by proper documentation and review."]
+]});
+TOPICS.push({
+no:"4b", phase:2, title:"Analysis: structuring process requirements", short:"Data flow diagrams",
+blurb:"DFD symbols and rules, levels, balancing, and decision tables.",
+take:"Every flow needs a process at one end. Keep inputs and outputs the same when you go down a level.",
+notes:[
+["Process modelling and DFDs",`
+==Process modelling== uses diagrams to show the processes that ==capture, manipulate, store and distribute data== between a system and its environment.
+A ==data flow diagram (DFD)== shows the movement of data between external entities, processes and data stores.
+**Deliverables:** ==context DFD==; DFDs of the system, suitably decomposed; and a ==full description of each component==.
++ A DFD shows **data movement**, not the order of steps or decisions. That is the difference from a flowchart.`],
+["The four symbols",`
+[[DFD]]
+| Symbol | Meaning | Label |
+| ==Process== | Work on data that transforms, stores or distributes it | ==Verb phrase==: Calculate Grade |
+| ==Data store== | ==Data at rest== | ==Noun phrase==: Student File |
+| ==Source/sink== (external entity) | Origin or destination of data ==outside== the system | ==Noun phrase==: STUDENT |
+| ==Data flow== | ==Data in motion== | ==Noun phrase==: Payment Details |
+**Two symbol sets:** ==Gane and Sarson== draws a process as a rounded rectangle. ==DeMarco and Yourdon== draws it as a circle or oval.`],
+["Rules for drawing DFDs",`
+**Process**
+- Only outputs: wrong, a ==miracle==.
+- Only inputs: wrong, a ==black hole==.
+**Data cannot move directly:**
+- from data store to ==data store==
+- from source to ==data store==
+- from data store to ==sink==
+- from source to ==sink==
+In each case data must pass through a ==process==.
+**Data flow**
+- Has ==one direction==. Use two arrows for a read and then an update.
+- ==Fork==: the same data goes to several places. ==Join==: the same data comes from several places.
+- Cannot return ==directly to the same process==.
+- ==To== a data store means ==update==. ==From== a data store means ==retrieve==.
+**General:** a process's inputs differ from its outputs, and object names are unique.
+! To check a diagram fast, look at each arrow. If neither end is a process, it is wrong.`],
+["Levels and decomposition",`
+| Diagram | Shows |
+| ==Context diagram== | The whole system as ==one process (0)==, external entities and main flows. ==No data stores.== |
+| ==Level-0== | The ==major processes== (1.0, 2.0...), data flows and data stores |
+| ==Level-1== | The detail of ==one level-0 process== (1.1, 1.2...) |
+| ==Level-n== | The result of n nested decompositions |
+==Functional decomposition== breaks a system into finer and finer detail. Use ==no more than about seven processes== in one DFD.
+A ==primitive DFD== is the lowest level. Stop when each process is a ==single decision, calculation or database operation==, and each data store holds data about ==one entity==.`],
+["Balancing and advanced rules",`
+==Balancing== means ==conserving the inputs and outputs== of a process when it is decomposed to a lower level.
+> Process 1.0 receives Order and produces Receipt. Its level-1 diagram must also receive Order and produce Receipt from outside. If a new input Coupon appears, the set is ==unbalanced==.
+==Data flow splitting==: a composite flow (Payment and Coupon) can be split into parts at a lower level. ==No new data== can be added and ==none can be lost==.
+- Inputs must be ==sufficient== to produce the outputs.
+- At the lowest level, flows for ==exceptions== such as error messages may be added.
+- Data stores and entities may be ==repeated== to avoid crossing lines.
++ One slide says balancing means "the same number of inputs as outputs". Read it as: the inputs and outputs at the lower level must match those of the higher level. A process can have two inputs and one output.`],
+["Guidelines and use in analysis",`
+| Guideline | Meaning |
+| ==Completeness== | All necessary components are included and described |
+| ==Consistency== | Information on one level also appears on other levels |
+| ==Timing== | Not shown; draw as if the system has ==never started and will never stop== |
+| ==Iterative development== | Expect to redraw the diagram many times |
+| ==Primitive DFDs== | Know when to stop decomposing |
+==Gap analysis== finds differences between two or more sets of DFDs, or within one DFD. DFDs also reveal ==inefficiencies== and support ==business process reengineering==.`],
+["Decision tables",`
+A ==decision table== is a matrix that shows the logic of a decision.
+- ==Condition stubs==: the conditions
+- ==Action stubs==: the possible actions
+- ==Rules==: which actions follow each set of conditions
+- ==Indifferent condition==: its value does ==not affect== the action; shown as a dash
+**Number of rules** = multiply the number of values of each condition.
+| Library loan | 1 | 2 | 3 |
+| Member? | Y | Y | N |
+| Has overdue books? | N | Y | – |
+| Approve loan | X | | |
+| Ask to return books first | | X | |
+| Refuse and offer membership | | | X |
+Two conditions with two values give 2 × 2 = 4 rules. For non-members the overdue condition is ==indifferent==, so two rules combine into one.
+**Steps:** name conditions and values; name actions; list all rules; define the actions; ==simplify==.`]
+],
+sort:{q:"Correct or incorrect in a DFD?",cats:["Correct","Incorrect"],items:[
+["Customer sends Order to a process",0],["A data store sends data to another data store",1],["A process reads from a data store",0],["A source sends data straight to a data store",1],["A process that has only outputs",1],["A process labelled Calculate Fee",0],["A source sends data straight to a sink",1],["One data flow splits into its parts one level down",0]]},
+quiz:[
+[0,"What does a DFD show?",["Movement of data","Order of program steps","Structure of a table","Cost of the project"],"It shows data moving between entities, processes and data stores."],
+[1,"How should a process be labelled?",["With a verb phrase","With a noun phrase","With a date","With a question"],"Data stores, sources, sinks and flows use noun phrases."],
+[1,"Data at rest is shown by which symbol?",["Data store","Data flow","Process","Source/sink"],"A data flow is data in motion."],
+[1,"Which notation draws a process as a rounded rectangle?",["Gane and Sarson","DeMarco and Yourdon","Chen","Nassi and Shneiderman"],"DeMarco and Yourdon use a circle or oval."],
+[2,"A process with inputs but no outputs is called a:",["Black hole","Miracle","Fork","Join"],"A miracle has outputs but no inputs."],
+[2,"Which connection is allowed?",["Data store to process","Data store to data store","Source to data store","Source to sink"],"Data must always move through a process."],
+[2,"A data flow going to a data store means:",["Update","Retrieve","Delete the store","Read only"],"A flow from a data store means retrieve or use."],
+[3,"Which diagram shows the whole system as a single process?",["Context diagram","Level-0 diagram","Level-1 diagram","Primitive DFD"],"It shows the boundary, external entities and major flows."],
+[3,"Process 4.3 is decomposed into 4.3.1 and 4.3.2. What level is the new diagram?",["Level-2","Level-0","Level-1","Level-4"],"Process 4.0 is on level-0, 4.3 on level-1, and 4.3.1 on level-2."],
+[3,"About how many processes should one DFD have at most?",["Seven","Three","Fifteen","Twenty-five"],"More than about seven makes it crowded and hard to understand."],
+[4,"Conserving inputs and outputs when a process is decomposed is called:",["Balancing","Splitting","Forking","Gap analysis"],"The lower level must match the higher level."],
+[5,"DFDs show clearly when each process happens.",false,"Timing is not represented well. Draw the DFD as if the system never starts or stops."],
+[6,"What is an indifferent condition?",["Its value does not change the actions taken","It can never be true in the real business","It always produces an error message","It lists all the possible actions"],"Rules that differ only in that condition can be combined."],
+[6,"A decision table has conditions with 2, 3 and 2 values. How many rules are possible?",["12","7","6","8"],"2 × 3 × 2 = 12 before simplifying."]
+],
+written:[
+["Explain any five rules for drawing data flow diagrams.",["No process with only outputs (miracle)","No process with only inputs (black hole)","Data stores cannot connect directly","Sources and sinks cannot connect directly to data stores or each other","Labels: verb phrases for processes, noun phrases for others","Data flows have one direction"],"First, a process cannot have only outputs, because it would create data from nothing (a miracle). Second, a process cannot have only inputs, because data would disappear (a black hole). Third, data cannot move directly between two data stores; a process must move it. Fourth, data cannot move directly from a source to a data store or to a sink; it must pass through a process. Fifth, a process is labelled with a verb phrase, while data stores, entities and flows use noun phrases."],
+["Distinguish between a context diagram, a level-0 diagram and a level-1 diagram.",["Context: one process numbered 0","Context: no data stores","Level-0: major processes and data stores","Level-1: decomposition of one level-0 process","Balancing between levels"],"A context diagram shows the whole system as one process numbered 0, with external entities and the main data flows, and no data stores. A level-0 diagram shows the major processes, numbered 1.0, 2.0 and so on, with data flows and data stores. A level-1 diagram shows the detail of one level-0 process, for example 1.1, 1.2 and 1.3 from process 1.0. The inputs and outputs must be balanced between levels."],
+["A shop gives a 10% discount to members. Anyone who spends RM200 or more also gets free delivery. Draw up the decision table.",["Two conditions: member, and spends RM200 or more","Two actions: 10% discount, free delivery","Four rules (2 × 2)","Member and RM200 or more: both actions","Explains that no condition is indifferent"],"Conditions: Member (Y or N) and Spends RM200 or more (Y or N). Actions: give 10% discount, give free delivery. Rule 1 (Y, Y): discount and free delivery. Rule 2 (Y, N): discount only. Rule 3 (N, Y): free delivery only. Rule 4 (N, N): no action. Each rule gives a different result, so there is no indifferent condition and the table cannot be reduced."]
+]});
+TOPICS.push({
+no:"4c", phase:2, title:"Analysis: structuring data requirements", short:"E-R modelling",
+blurb:"Entities, attributes, keys, relationships, cardinality, subtypes and business rules.",
+take:"An E-R model captures what the data means to the organisation, before choosing any database software.",
+notes:[
+["Conceptual data modelling",`
+A ==conceptual data model== captures the overall structure of organisational data and is ==independent of any DBMS== or implementation detail. It is usually done ==in parallel== with other requirements work and stored in a ==repository==.
+**Link with DFDs:** data elements in the DFD must appear in the data model and ==vice versa==. Each data store must relate to business objects in the data model.
+| Approach | Starts from |
+| ==Top-down== | Close understanding of the ==business== |
+| ==Bottom-up== | Specific ==documents==: displays, reports, forms |`],
+["Entities",`
+- ==Entity==: a person, place, object, event or concept the organisation keeps data about.
+- ==Entity type==: a collection of entities that share common properties, such as STUDENT.
+- ==Entity instance==: one single occurrence, such as the student Aina.
+**Naming:** a ==singular noun==, specific, concise. Name an event entity after its ==result==, not the activity.
+| Kind | Drawn as |
+| ==Strong== | Rectangle |
+| ==Weak== (depends on another entity) | Double rectangle |
+| ==Associative== | Rounded rectangle |`],
+["Attributes",`
+An ==attribute== is a named property of an entity. Its name is a unique noun, such as Vehicle_ID.
+| Type | Meaning | Example | Notation |
+| ==Required== | Must have a value | Student name | Bold |
+| ==Optional== | May have no value | Middle name | Plain |
+| ==Composite== | Has meaningful parts | Address (Street, City, Postcode) | ( , , ) |
+| ==Multivalued== | More than one value | Skill | { } |
+| ==Derived== | Calculated from other values | Age from birth date | [ ] |
+A ==repeating group== is two or more multivalued attributes that are logically related, such as the name, age and relation of each dependant.`],
+["Keys and identifiers",`
+- ==Candidate key==: an attribute or combination that ==uniquely identifies== each instance.
+- ==Identifier==: the candidate key ==chosen== as the unique characteristic. It is underlined.
+**Choosing an identifier:**
+1. It will ==not change== its value.
+2. It will ==never be null==.
+3. Avoid ==intelligent keys== (codes with meaning built in).
+4. Consider a ==surrogate key== (a single value) in place of a large composite key.
+> A phone number is a poor identifier because it can change. A student ID is a better choice.`],
+["Relationships and degree",`
+A ==relationship== is an association between instances of entity types, labelled with a ==verb phrase== in the present tense.
+| Degree | Entity types | Example |
+| ==Unary== (recursive) | One | EMPLOYEE manages EMPLOYEE |
+| ==Binary== (most common) | Two | STUDENT registers for COURSE |
+| ==Ternary== | Three, ==at the same time== | VENDOR supplies PART to WAREHOUSE |
+An ==associative entity== links instances of one or more entity types and has ==its own attributes==. It is also called a ==gerund==.
+> EMPLOYEE completes COURSE. The completion date belongs to neither, so CERTIFICATE becomes an associative entity.
++ One slide says a binary relationship is "also called a recursive relationship". That is a mistake on the slide. Only the **unary** relationship is recursive.`],
+["Cardinality",`
+==Cardinality== is the number of instances of B that can or must be linked with each instance of A.
+- ==Minimum cardinality==: 0 means ==optional==; 1 means ==mandatory==.
+- ==Maximum cardinality==: one or many.
+[[ERD]]
+> A customer may place no orders or many orders (==optional many==). Each order must belong to one customer (==mandatory one==).
+! Read the symbol nearest the entity box for the maximum (bar or crow's foot), and the next one for the minimum (bar or circle).`],
+["Supertypes and subtypes",`
+- ==Supertype==: a generic entity type with one or more subtypes.
+- ==Subtype==: a meaningful subgroup with its own attributes or relationships.
+| Question | Rule | Meaning |
+| Must every instance belong to a subtype? | ==Total specialisation== | Yes |
+| | ==Partial specialisation== | No |
+| Can it belong to more than one? | ==Disjoint== | No, only one at a time |
+| | ==Overlap== | Yes, two or more |
+> PERSON at a university can be STAFF and STUDENT at the same time: ==overlap==. A visitor is neither: ==partial specialisation==.`],
+["Business rules",`
+==Business rules== preserve the integrity of the logical data model.
+| Type | Meaning |
+| ==Entity integrity== | Identifiers are ==unique and not null== |
+| ==Referential integrity== | Rules about ==relationships== between entity types |
+| ==Domains== | ==Valid values== for attributes |
+| ==Triggering operations== | Other rules that protect attribute values during ==insert, update or delete== |
+**Domain benefits:** check that values are valid, make sure operations are logical, and save effort in describing attributes.
+**Five parts of a trigger:** ==user rule, event, entity name, condition, action==.`],
+["Packaged data models",`
+Ready-made models (==database patterns==) that can be customised.
+- ==Universal==: templates for core subjects, such as customers and products
+- ==Industry-specific==: for one industry, such as health care
+**Benefits:** ==already validated, lower cost, anticipates future needs, helps analysis, consistent and complete==.`]
+],
+sort:{q:"What type of attribute is each one?",cats:["Composite","Multivalued","Derived","Identifier"],items:[
+["Address with street, city and postcode",0],["Languages spoken by an employee",1],["Age worked out from birth date",2],["Student_ID",3],["Full name with first and last name",0],["Phone numbers of a customer",1],["Total price from quantity and unit price",2],["Order_Number",3]]},
+quiz:[
+[0,"A conceptual data model is:",["Independent of any DBMS","Written directly in SQL code","Created only after coding","Based on hardware limits"],"It captures data structure before implementation decisions."],
+[0,"Deriving a data model from forms, reports and displays is which approach?",["Bottom-up","Top-down","Object-based","Evolutionary"],"Top-down starts from understanding the business."],
+[1,"\"COURSE\" is an entity type. \"IMS611\" is an:",["Entity instance","Attribute type","Identifier rule","Associative entity"],"An instance is a single occurrence of the type."],
+[1,"How should an entity type be named?",["With a singular noun","With a plural verb","With a full sentence","With a code number"],"It should also be specific and concise."],
+[2,"An attribute shown in curly brackets { } is:",["Multivalued","Derived","Composite","Required"],"Derived uses [ ] and composite uses ( , , )."],
+[2,"Age calculated from birth date is a:",["Derived attribute","Multivalued attribute","Composite attribute","Candidate key"],"Its value can be computed from related values."],
+[3,"Which is a good rule for choosing an identifier?",["Choose a key that will never be null","Choose a key that changes every year","Choose a code with meaning built in","Choose the longest composite key"],"Identifiers should also not change value."],
+[4,"An employee supervises other employees. This relationship is:",["Unary","Binary","Ternary","Associative"],"Only one entity type, EMPLOYEE, takes part."],
+[4,"What makes an associative entity different from a simple relationship?",["It has attributes of its own","It has no cardinality at all","It is always a weak entity","It joins exactly three entities"],"For example, CERTIFICATE holds Date_Completed."],
+[5,"A circle and a crow's foot next to an entity mean:",["Optional many","Mandatory many","Optional one","Mandatory one"],"Circle = minimum zero; crow's foot = maximum many."],
+[5,"Each order must belong to exactly one customer. At the CUSTOMER end, the cardinality is:",["Mandatory one","Optional one","Mandatory many","Optional many"],"Minimum one and maximum one."],
+[6,"If a PATIENT can be only an inpatient or an outpatient, never both, the rule is:",["Disjoint","Overlap","Partial specialisation","Referential integrity"],"Overlap would allow membership of both subtypes."],
+[7,"\"Identifiers must be unique and not null\" is called:",["Entity integrity","Referential integrity","A domain","A trigger"],"Referential integrity governs relationships."],
+[7,"Limiting Grade to A, B, C, D or F is an example of a:",["Domain","Supertype","Surrogate key","Repeating group"],"A domain is the set of valid values for an attribute."]
+],
+written:[
+["Distinguish between unary, binary and ternary relationships with examples.",["Meaning of degree","Unary with an example","Binary with an example","Ternary with an example"],"Degree is the number of entity types in a relationship. A unary relationship is between instances of one entity type, such as EMPLOYEE manages EMPLOYEE. A binary relationship is between two entity types, such as STUDENT registers for COURSE, and is the most common. A ternary relationship is a simultaneous relationship between three entity types, such as VENDOR supplies PART to WAREHOUSE."],
+["Describe the entities, identifiers, relationships and cardinalities for: a lecturer teaches many courses; each course is taught by one lecturer; a student may register for many courses, and a course may have many students. Record the registration date.",["Entities: LECTURER, COURSE, STUDENT","Identifiers for each","LECTURER to COURSE is one-to-many","STUDENT to COURSE is many-to-many","REGISTRATION as an associative entity with Registration_Date"],"The entities are LECTURER (Lecturer_ID), COURSE (Course_Code) and STUDENT (Student_ID). LECTURER teaches COURSE is one-to-many: each course has one lecturer, and a lecturer can teach many. STUDENT registers for COURSE is many-to-many. Because the registration date belongs to the relationship, REGISTRATION becomes an associative entity with the attribute Registration_Date, linked to STUDENT and COURSE."],
+["Explain the four basic types of business rules.",["Entity integrity","Referential integrity","Domains","Triggering operations","An example for each"],"Entity integrity requires each identifier to be unique and not null, such as Student_ID. Referential integrity governs relationships, for example an order must refer to an existing customer. Domains limit the valid values of an attribute, such as a grade point between 0 and 4. Triggering operations are other rules checked during insert, update or delete, such as refusing a withdrawal larger than the account balance."]
+]});
+
+TOPICS.push({
+no:"5a", phase:3, title:"Design: designing databases", short:"Databases and normalization",
+blurb:"Relations, normalization, turning E-R diagrams into tables, view integration and physical design.",
+take:"Every nonkey attribute depends on the key, the whole key, and nothing but the key.",
+notes:[
+["Database design process",`
+Two steps:
+1. ==Logical database design==: describe data in the form a DBMS uses, usually the ==relational model==.
+2. ==Physical database design==: technical specifications for storing it.
+**Four steps of logical design:**
+1. Build a normalized model for ==each user interface==
+2. ==Combine== them into one model (==view integration==)
+3. Translate the ==E-R model== into normalized relations
+4. ==Compare== both and produce one final model
+**Main deliverable:** ==normalized relations==. Physical design turns them into tables, coded in ==SQL==.`],
+["Relations",`
+A ==relation== is a named, two-dimensional table. Its structure is written as RELATION(==Key==, Attribute, ...).
+**Five properties:**
+- Entries in cells are ==simple== (single-valued)
+- Entries in a column are from the ==same set of values==
+- Each ==row is unique==
+- The order of ==columns== does not matter
+- The order of ==rows== does not matter
+A ==well-structured relation== has ==minimum redundancy== and allows insert, modify and delete ==without errors==.
+| Key | Meaning |
+| ==Primary key== | Value is unique for every row |
+| ==Composite key== | Primary key made of more than one attribute |
+| ==Foreign key== | Nonkey attribute here that is a ==primary key in another== relation |`],
+["Normalization",`
+==Normalization== turns complex data structures into simple, stable ones.
+==Functional dependency== (A → B): each value of A determines one value of B. Sample data ==cannot prove== a dependency; ==knowledge of the business== can.
+| Form | Requirement | Problem removed |
+| ==1NF== | No multivalued attributes; unique rows | Repeating values |
+| ==2NF== | 1NF, and every nonkey attribute depends on the ==whole== primary key | ==Partial dependency== |
+| ==3NF== | 2NF, and nonkey attributes do not depend on ==each other== | ==Transitive dependency== |
+**Worked example**
+RESULT(==Student_ID, Course_Code==, Student_Name, Lecturer, Lecturer_Room, Grade)
+- Student_ID → Student_Name (part of the key)
+- Course_Code → Lecturer (part of the key)
+- Lecturer → Lecturer_Room (nonkey to nonkey)
+- Student_ID, Course_Code → Grade (whole key)
+**2NF:** remove partial dependencies.
+- STUDENT(==Student_ID==, Student_Name)
+- COURSE(==Course_Code==, Lecturer, Lecturer_Room)
+- RESULT(==Student_ID, Course_Code==, Grade)
+**3NF:** remove the transitive dependency in COURSE.
+- COURSE(==Course_Code==, Lecturer)
+- LECTURER(==Lecturer==, Lecturer_Room)
+- STUDENT and RESULT stay the same.
+! If the primary key has only one attribute, a relation in 1NF is automatically in 2NF. Go straight to checking transitive dependencies.`],
+["From E-R diagrams to relations",`
+**Four steps:** represent entities, represent relationships, normalize, ==merge==.
+| E-R structure | In the relational model |
+| ==Regular entity== | A relation; the identifier becomes the primary key |
+| ==Weak entity== | A relation with a composite key that includes the owner's key |
+| ==1:1== | Put the primary key of either one in the other (or both) |
+| ==1:N== | Put the key of the ==one side== as a foreign key on the ==many side== |
+| ==M:N or associative entity== | ==New relation== with a composite key from both entities, plus its own attributes |
+| ==Unary 1:N== | Add a ==recursive foreign key== in the same relation |
+| ==Unary M:N== | New relation with two attributes that both refer to the same key |
+| ==Supertype/subtype== | One relation for the supertype and one for each subtype, all with the ==same primary key== |
+> CUSTOMER places ORDER (1:N): ORDER(==Order_No==, Order_Date, Customer_ID). Customer_ID is the foreign key.`],
+["Merging relations: four problems",`
+| Problem | Meaning | Solution |
+| ==Synonym== | ==Different names, same attribute== (Student_ID, Matric_No) | Agree on one name |
+| ==Homonym== | ==Same name, different attributes== (Address for home and campus) | Create new descriptive names |
+| ==Dependencies between nonkeys== | A transitive dependency appears after merging | Normalize to 3NF again |
+| ==Class/subclass== | Hidden subtypes | Create a supertype and subtypes |
+> Merging STUDENT(ID, Major) with STUDENT(ID, Adviser) is a problem if Major → Adviser. Split it into STUDENT(ID, Major) and MAJOR_ADVISER(Major, Adviser).`],
+["Physical design: fields",`
+A ==field== is the smallest unit of named application data recognised by system software. A ==data type== is the coding scheme used to represent it.
+**Choosing a data type balances four goals:** ==minimise storage, represent all possible values, improve integrity, support all manipulations==.
+| Oracle type | Use |
+| ==VARCHAR2== | Variable-length text |
+| ==CHAR== | Fixed-length text |
+| ==NUMBER== | Numbers; NUMBER(5,2) means 5 digits, 2 after the decimal point |
+| ==DATE== | Date and time |
+| ==LONG== | One very long text field |
+| ==BLOB== | Binary data, such as a photo |
+**Controlling data integrity:** ==default value, range control, referential integrity, null value control==. A ==calculated field== can be derived from other fields.
+! A null value is not zero and not blank. It means the value is missing or unknown.`],
+["Physical tables",`
+==Denormalization== splits or combines normalized relations into physical tables based on ==how rows and fields are used together==. It improves speed but ==increases the chance of errors==.
+**Common situations:** two entities in a ==one-to-one== relationship; an ==M:N relationship with nonkey attributes==; ==reference data==.
+| Partitioning | Rows are divided by |
+| ==Range== | Non-overlapping ranges of values |
+| ==Hash== | An algorithm |
+| ==Composite== | Range first, then hash |`],
+["File organisation and indexes",`
+| Factor | Sequential | Indexed | Hashed |
+| How rows are found | Stored in primary key order | Through an ==index== | Address from an ==algorithm== |
+| Wasted space | None | None for data; extra for index | Extra may be needed |
+| Sequential retrieval | ==Very fast== | Moderate | Impractical |
+| Random retrieval | Impractical | Moderate | ==Very fast== |
+| Multiple keys | Must scan the whole file | ==Very fast== | Not possible |
+| Adding rows | Rewrite the file | Easy; maintain indexes | Very easy |
+==Index==: a table used to find rows that satisfy a condition. A ==secondary key== may match more than one row.
+**Create an index for:** the ==primary key== (unique index), ==foreign keys==, and nonkey fields used to ==select, sort or group==.
+Disadvantages of indexes: extra ==space== and extra ==time== to maintain.`],
+["Controls for files",`
+**Two goals:** protection from ==failure or data loss== and security from ==unauthorised use==.
+| Restoring files | Securing files |
+| Regular ==backup copies== | ==Encryption== |
+| ==Transaction log== or audit trail of changes | ==User names and passwords== |
+| Copy of each row ==before or after== it changes | Users work only with a ==copy or view== |`]
+],
+sort:{q:"Which rule or problem is being described?",cats:["1NF","2NF","3NF","Synonym","Homonym"],items:[
+["No multivalued attributes",0],["Removes partial dependencies",1],["Removes transitive dependencies",2],["Student_ID and Matric_No mean the same thing",3],["Address means home in one table, campus in another",4],["Every nonkey attribute needs the whole key",1],["Nonkey attributes do not depend on each other",2],["Two names used for one attribute",3]]},
+quiz:[
+[0,"What is the primary deliverable of logical database design?",["Normalized relations","SQL backup files","A context diagram","A Gantt chart"],"Every data element on inputs and outputs must be covered."],
+[1,"Which is a property of a relation?",["Each row is unique","Rows must be kept in order","Cells may hold several values","Column order changes the meaning"],"The order of rows and columns does not matter, and cells are simple."],
+[1,"An attribute that is a primary key in another relation is a:",["Foreign key","Secondary key","Surrogate key","Candidate key"],"It links the two relations."],
+[2,"A relation is in 2NF when it is in 1NF and:",["Nonkey attributes depend on the whole key","It contains no foreign keys at all","Every attribute is part of the key","Nonkey attributes depend on each other"],"2NF removes partial dependencies."],
+[2,"SALES(Customer_ID, Name, Salesperson, Region), where Salesperson → Region. Customer_ID is the key. Which problem exists?",["Transitive dependency","Partial dependency","Multivalued attribute","Homonym"],"Region depends on Salesperson, a nonkey attribute, so the relation is not in 3NF."],
+[2,"Sample data in a table can prove that a functional dependency exists.",false,"Only knowledge of the business domain can confirm it."],
+[3,"In a 1:N relationship, where does the foreign key go?",["In the relation on the many side","In the relation on the one side","In a new third relation","In neither relation"],"For example, Customer_ID goes into ORDER."],
+[3,"How is a many-to-many relationship represented?",["A new relation with a composite key","A foreign key on the one side only","A single table with repeated columns","A recursive foreign key"],"The composite key uses the primary keys of both entities."],
+[4,"Two different names used for the same attribute is a:",["Synonym","Homonym","Null value","Subclass"],"A homonym is one name used for different attributes."],
+[5,"Which Oracle data type is best for a photograph?",["BLOB","CHAR","NUMBER","DATE"],"BLOB stores binary large objects."],
+[5,"A null value means the field:",["Is missing or unknown","Contains a zero","Contains a space","Is out of range"],"Null is different from zero and blank."],
+[6,"What is a risk of denormalization?",["A higher chance of errors","Slower retrieval in all cases","Loss of every primary key","Tables can no longer be read"],"It brings back redundancy, so errors become more likely."],
+[7,"Which file organisation is fastest for random retrieval on the primary key?",["Hashed","Sequential","Indexed","Partitioned"],"The address is computed directly by an algorithm."],
+[7,"Which field should always have a unique index?",["The primary key","Every nonkey field","Calculated fields","Fields rarely used"],"Also index foreign keys and fields used to select, sort or group."],
+[8,"Keeping a transaction log mainly helps with:",["Restoring data after a failure","Encrypting user passwords","Choosing suitable data types","Designing the report layout"],"Logged changes can be used to rebuild the file."]
+],
+written:[
+["Explain 1NF, 2NF and 3NF.",["1NF: no multivalued attributes, unique rows","2NF: full functional dependency on the key","2NF: removes partial dependency","3NF: no transitive dependency","An example"],"A relation is in 1NF when it has no multivalued attributes and every row is unique. It is in 2NF when it is in 1NF and every nonkey attribute depends on the whole primary key, so partial dependencies are removed. It is in 3NF when it is in 2NF and no nonkey attribute depends on another nonkey attribute, so transitive dependencies are removed. For example, if Course_Code determines Lecturer and Lecturer determines Lecturer_Room, the room should be moved into a separate LECTURER relation."],
+["Normalize to 3NF: ORDER_LINE(Order_No, Product_ID, Order_Date, Customer_ID, Customer_Name, Product_Name, Quantity). The key is Order_No and Product_ID.",["Order_No → Order_Date, Customer_ID","Customer_ID → Customer_Name (transitive)","Product_ID → Product_Name","Whole key → Quantity","Final four relations"],"Partial dependencies: Order_No determines Order_Date, Customer_ID and Customer_Name; Product_ID determines Product_Name. Only Quantity needs the whole key. In 2NF: ORDER(Order_No, Order_Date, Customer_ID, Customer_Name), PRODUCT(Product_ID, Product_Name), ORDER_LINE(Order_No, Product_ID, Quantity). ORDER still has a transitive dependency, because Customer_ID determines Customer_Name. In 3NF: ORDER(Order_No, Order_Date, Customer_ID), CUSTOMER(Customer_ID, Customer_Name), PRODUCT(Product_ID, Product_Name) and ORDER_LINE(Order_No, Product_ID, Quantity)."],
+["Compare sequential, indexed and hashed file organisations.",["Sequential: stored by primary key order","Indexed: uses an index","Hashed: uses an algorithm","Speed of sequential and random retrieval","A suitable use for each"],"In sequential organisation, rows are stored in primary key order. It is very fast for processing all rows but impractical for random access. In indexed organisation, an index locates rows, so both sequential and random retrieval are moderately fast and several keys can be used, but indexes take space and maintenance time. In hashed organisation, an algorithm gives the address, so random retrieval is very fast, but sequential retrieval is impractical. Payroll runs suit sequential files, a library catalogue searched in many ways suits indexed files, and looking up one account by number suits hashed files."]
+]});
+TOPICS.push({
+no:"5b", phase:3, title:"Design: designing forms and reports", short:"Forms and reports",
+blurb:"Report types, design process, formatting guidelines, colour, tables, graphs and usability.",
+take:"Show only what users need, label it clearly, be consistent, and test it with real users.",
+notes:[
+["Forms, reports and report types",`
+| ==Form== | ==Report== |
+| Has predefined data ==and areas to fill in== | Has ==only predefined data== |
+| Usually based on ==one database record== | Usually has data from ==many records== |
+| Example: registration form | Example: monthly sales report |
+| Report type | Purpose |
+| ==Scheduled== | Produced at set intervals: daily, weekly, monthly |
+| ==Key-indicator== | Summary of critical information on a recurring basis |
+| ==Exception== | Shows data ==outside the normal range== |
+| ==Drill-down== | ==Details behind== a summary figure |
+| ==Ad hoc== | ==Unplanned== request for a non-routine decision |`],
+["Design process",`
+A ==user-focused== activity that follows ==prototyping==: understand users, collect requirements, build a prototype, let users evaluate, refine until accepted.
+**Five questions:** ==who== will use it, ==what== is its purpose, ==when== is it needed, ==where== is it delivered, and ==how many== people need it?
+- ==Paper prototype==: mock screens used to test content, look, feel and task flow.
+- ==Wireframe==: a simple layout showing where elements go and the space they need.
+- ==Coding sheet==: an old, text-based layout tool.
+**Deliverable:** design specifications with ==narrative overview, sample design, and testing and usability assessment==.`],
+["General guidelines",`
+| Guideline | How |
+| ==Meaningful titles== | Clear title, revision date or code, current date, valid date |
+| ==Meaningful information== | Only what is needed, usable without changes |
+| ==Balanced layout== | Enough spacing and margins; clear labels |
+| ==Easy navigation== | Show how to move, where you are (page 1 of 3), and when it is the last page |`],
+["Highlighting and colour",`
+**Use highlighting to:** ==notify errors==, ==give warnings==, and ==draw attention== to keywords, commands and unusual values.
+**Methods:** blinking and sounds, colour, intensity, size, font, reverse video, boxing, underlining, capitals, and offsetting the position.
+| Benefits of colour | Problems of colour |
+| Soothes or strikes the eye | ==Colour blindness== and poor colour pairs |
+| Adds interest to a dull display | Looks worse on some displays |
+| Shows subtle differences | ==May not print or convert well== |
+| Emphasises organisation | |
+| Draws attention to warnings | |
+| Brings emotional reactions | |`],
+["Displaying text, tables and lists",`
+| Text | Guideline |
+| ==Case== | Mixed upper and lower case |
+| ==Spacing== | Double spacing, or a blank line between paragraphs |
+| ==Justification== | ==Left-justify==, ragged right margin |
+| ==Hyphenation== | Do not split words between lines |
+| ==Abbreviations== | Only if widely understood and much shorter |
+**Tables and lists**
+- Meaningful labels; ==repeat labels== on the next page
+- Sort in a meaningful order
+- Blank line after ==every five rows==
+- At least ==two spaces between columns==
+- ==Numbers right-justified==, decimal points aligned; ==text left-justified==
+- Break long codes into groups of ==three or four==`],
+["Tables or graphs?",`
+| Use a ==table== to | Use a ==graph== to |
+| Read ==individual values== | Give a ==quick summary== |
+| | Show ==trends over time== |
+| | ==Compare== points and patterns |
+| | ==Forecast== |
+| | Report large amounts of data simply |`],
+["Usability",`
+==Usability== is how well a system supports ==a particular user for a particular task==.
+**Three characteristics:** ==speed, accuracy, satisfaction==.
+| Measure | Question |
+| ==Learnability== | How hard is it the ==first time==? |
+| ==Efficiency== | How quick is it ==once learned==? |
+| ==Error rate== | How many errors, and how easy is recovery? |
+| ==Memorability== | Can users remember how ==after some time away==? |
+| ==Satisfaction and aesthetics== | Is it pleasant to use? |
+**Five usability factors:** ==consistency, organisation, clarity, format, flexibility==.
+**Consider four characteristics:** ==user, task, system, environment==.`],
+["Web page layout errors",`
+Avoid: non-standard use of interface controls, content that ==looks like advertising==, ==bleeding-edge technology==, scrolling text and looping animation, ==non-standard link colours==, outdated information, ==slow download times==, fixed-format text, and long lists on one page.
+**Pine Valley Furniture's web guidelines:**
+- ==Lightweight graphics==: small, simple images that load quickly
+- ==Forms and data integrity rules==: clear labels, enough space, examples, and marked ==optional and required== fields
+- ==Stylesheet-based HTML==: ==separates content from formatting==, so maintenance is easier and the site is consistent`]
+],
+sort:{q:"Which type of report is it?",cats:["Scheduled","Key-indicator","Exception","Drill-down","Ad hoc"],items:[
+["Sales report every Monday",0],["Dashboard summary of critical figures",1],["Only students with attendance below 80%",2],["Details behind one branch's total",3],["One-off report for an unexpected merger",4],["Accounts that are past their credit limit",2],["Monthly payroll listing",0],["Unplanned request by a director",4]]},
+quiz:[
+[0,"What is the main difference between a form and a report?",["A form has areas to fill in","A report has areas to fill in","A form always covers many records","A report is never printed on paper"],"A report contains only predefined data."],
+[0,"A report lists only products whose stock is below the minimum. It is:",["An exception report","A scheduled report","An ad hoc report","A drill-down report"],"It highlights data outside the normal range."],
+[0,"Details behind a summary figure are provided by a:",["Drill-down report","Key-indicator report","Scheduled report","Ad hoc report"],"It explains values on a key-indicator or exception report."],
+[1,"A simple drawing showing where elements go on a screen is a:",["Wireframe","Context diagram","Decision table","Trigger"],"It lets users get a sense of the design."],
+[1,"Which is a section of the design specification?",["Narrative overview","Break-even analysis","Project charter","Value chain"],"The others are sample design, and testing and usability assessment."],
+[2,"\"Page 1 of 3\" supports which guideline?",["Easy navigation","Meaningful title","Use of colour","Hyphenation"],"Users should know where they are."],
+[3,"Which is a problem with using colour?",["Some users cannot tell certain colours apart","It cannot draw attention to any warnings","It makes every display slower to load","It prevents information being organised"],"Colour blindness, display differences and printing are the main problems."],
+[4,"How should numbers be shown in a table column?",["Right-justified with decimals aligned","Left-justified with no decimals","Centred with capital letters","Fully justified with hyphens"],"Text is left-justified."],
+[4,"Text should be displayed entirely in capital letters for easy reading.",false,"Use mixed upper and lower case with normal punctuation."],
+[5,"Which is best for showing a sales trend over five years?",["A graph","A table","A form","A coding sheet"],"Tables are better for reading individual values."],
+[6,"How quickly experienced users perform a task is a measure of:",["Efficiency","Learnability","Memorability","Aesthetics"],"Learnability is about the first time."],
+[6,"What are the three characteristics of usability?",["Speed, accuracy, satisfaction","Colour, size, font","User, task, system","Title, layout, navigation"],"Can you finish efficiently, correctly, and do you like it?"],
+[7,"What does stylesheet-based HTML separate?",["Content from formatting","Users from administrators","Tables from graphs","Images from links"],"It makes maintenance easier and the site consistent."]
+],
+written:[
+["Describe five types of business reports with an example of each.",["Scheduled","Key-indicator","Exception","Drill-down","Ad hoc","Examples"],"A scheduled report is produced at fixed intervals, such as a weekly attendance report. A key-indicator report summarises critical information regularly, such as daily total sales. An exception report shows data outside the normal range, such as students below 80% attendance. A drill-down report gives the details behind a summary, such as sales by product for one branch. An ad hoc report answers an unplanned request, such as data for a sudden board meeting."],
+["Explain four general guidelines for designing forms and reports.",["Meaningful titles","Meaningful information","Balanced layout","Easy navigation","Explanation of each"],"Use meaningful titles that state the content and include dates, so versions can be distinguished. Include meaningful information: only what is needed, in a form that can be used without changes. Balance the layout with enough spacing, margins and clear labels. Provide easy navigation by showing how to move forward and back, the current position such as page 1 of 3, and when the last page is reached."],
+["Explain how usability can be measured.",["Learnability","Efficiency","Error rate","Memorability","Satisfaction and aesthetics"],"Learnability measures how difficult a task is for a first-time user. Efficiency measures how quickly users perform once they have learned. Error rate measures how many errors occur and how easily users recover. Memorability measures how easily users remember the steps after some time away. Satisfaction and aesthetics measure how enjoyable and attractive the system is. Designers can test these by asking users to complete real tasks with a prototype."]
+]});
+TOPICS.push({
+no:"5c", phase:3, title:"Design: designing interfaces and dialogues", short:"Interfaces and dialogues",
+blurb:"Interaction methods, data entry, validation, feedback, help, dialogue diagrams and web errors.",
+take:"Guide the user, prevent errors, explain problems clearly, and always offer a way back.",
+notes:[
+["Interface and dialogue design",`
+- ==Interface==: the method by which users interact with a system.
+- ==Interface design==: how information is provided to and captured from users.
+- ==Dialogue==: the ==sequence of interaction== between user and system, like a conversation.
+It follows prototyping: ==collect information, construct a prototype, assess usability, refine==.
+**Design specification:** narrative overview, sample design (now including the ==dialogue sequence==), and testing and usability assessment.`],
+["Five interaction methods",`
+| Method | How it works | Notes |
+| ==Command language== | Type explicit statements, such as cp a.doc b.doc | Fast for experts; must be remembered. Includes shortcuts and function keys. |
+| ==Menu== | Choose from a list | ==Pop-up== appears near the cursor; ==drop-down== opens from the top of the display |
+| ==Form== | Fill in the blanks, like a paper form | Highly intuitive |
+| ==Object-based== | Use symbols (==icons==) | Little space; quickly understood |
+| ==Natural language== | Use everyday language | Based on AI research |
++ The slides, from a 2020 book, say natural language is tedious and less viable. Voice assistants and AI chatbots have improved a lot since then, but follow the slide in an exam unless told otherwise.
+**Menu design guidelines:** ==wording, organisation, length, selection, highlighting==. Use meaningful titles and clear command verbs, group related options, and fit the menu on the screen.`],
+["Interaction devices",`
+| Device | Best when |
+| ==Keyboard== | Flexible, general input |
+| ==Mouse== | Flat desk; not for dirty or busy places |
+| ==Trackball== | No room for a mouse |
+| ==Joystick== | Similar to a mouse |
+| ==Touch screen== | Dirty environments; limited skill |
+| ==Light pen== | Direct interaction with the screen |
+| ==Graphics tablet== | Drawing |
+| ==Voice== | Hands are busy; physical challenges |
+Touch screens and light pens have high risk of ==visual blocking== and ==user fatigue==.`],
+["Layout and data entry",`
+**Common areas of a form:** ==header, sequence and time information, instructions, body, totals, authorisation or signatures, comments==.
+Data entry should flow ==left to right, top to bottom==.
+**Functional capabilities:** ==cursor control, editing, exit, help==.
+| Data entry guideline | Meaning |
+| ==Entry== | Never ask for data already online or that can be computed |
+| ==Defaults== | Provide default values, such as today's date |
+| ==Units== | Show the unit required |
+| ==Replacement== | Allow look-up or auto-fill |
+| ==Captioning== | Put a caption next to each field |
+| ==Format== | Show a formatting example |
+| ==Justify== | Justify entries automatically |
+| ==Help== | Offer context-sensitive help, such as F1 |
+**Choosing:** ==check boxes== allow ==one or more==; ==radio buttons== allow ==only one==.`],
+["Data errors and validation",`
+| Error | Meaning | 1234 becomes |
+| ==Appending== | Extra characters added | 12345 |
+| ==Truncating== | Characters lost | 123 |
+| ==Transcripting== | Wrong data entered | 1834 |
+| ==Transposing== | Order of characters ==reversed== | 1324 |
+| Validation test | Checks |
+| ==Class or composition== | Right type: numeric or alphabetic |
+| ==Combinations== | Two or more fields make sense together |
+| ==Expected values== | Matches what is expected, such as an existing customer |
+| ==Missing data== | All fields are filled |
+| ==Pictures or templates== | Standard format, such as hyphens in place |
+| ==Range== | Within limits, such as a GPA of 0 to 4 |
+| ==Reasonableness== | Sensible for the situation |
+| ==Self-checking digits== | An extra digit from a formula |
+| ==Size== | Not too few or too many characters |
+| ==Values== | From a standard list, such as state codes |
+**Check digit method**
+1. Multiply each digit by a weight (1, 2, 1, 2... from the right)
+2. Add the results
+3. Divide by the modulus (10)
+4. Check digit = 10 − remainder
+5. Add it to the end
+> 35162: 3×1 + 5×2 + 1×1 + 6×2 + 2×1 = 28. 28 ÷ 10 leaves 8. 10 − 8 = ==2==. New number: ==351622==.`],
+["Feedback and help",`
+| Feedback | Purpose |
+| ==Status information== | Tell the user what is going on, such as "Saving, 60% done" |
+| ==Prompting cues== | Tell the user when and how to enter input |
+| ==Error and warning messages== | Explain what is wrong and how to fix it |
+> Poor: "ERROR 56". Better: "That file was not found. Press F2 to list the files."
+**Help guidelines:** ==simplicity, organise, show==.
+**Help types:** on help, concepts, procedures, messages, menus, function keys, commands and words.`],
+["Dialogue guidelines and diagrams",`
+**Eight guidelines:**
+- ==Consistency==: same actions, labels and positions
+- ==Shortcuts and sequence==: shortcuts for experts, natural order
+- ==Feedback==: respond to every action
+- ==Closure==: a beginning, middle and end
+- ==Error handling==: detect, report and suggest
+- ==Reversal==: allow undo; confirm before deleting
+- ==Control==: the user feels in charge
+- ==Ease==: simple to enter data and move around
+**Three design steps:** design the ==sequence==, build a ==prototype==, assess ==usability==.
+A ==dialogue diagram== uses a box with three parts:
+| Part | Contains |
+| ==Top== | Unique display reference number |
+| ==Middle== | Name or description of the display |
+| ==Bottom== | Reference numbers of displays that can be reached from it |
+It can show ==sequence, selection and iteration==.`],
+["GUI and web design",`
+**To design a good GUI:** become an ==expert user== of the environment and understand its ==resources and standards==.
+**Window properties:** ==modality== (must respond before continuing), ==resizable, movable, maximise, minimise, system menu==.
+**Common website errors:** opening a ==new browser window==, breaking the ==Back button==, ==complex URLs==, ==orphan pages== (no parent page), navigation links hidden below the screen, lack of navigation support, hidden links, unclear links, and buttons with ==no click feedback==.
+==Cookie crumbs== (breadcrumbs) show users ==where they are and where they have been==.
+> Home / Furniture / Desks / Oak Desk`]
+],
+sort:{q:"Which validation test does each check show?",cats:["Class","Range","Size","Missing data","Combinations"],items:[
+["Phone number contains digits only",0],["GPA is between 0 and 4",1],["IC number has exactly 12 digits",2],["Every order line has a quantity",3],["Return date is later than the loan date",4],["Age is from 18 to 60",1],["Name has no numbers",0],["Postcode has exactly five digits",2]]},
+quiz:[
+[0,"A dialogue in system design is:",["A sequence of interaction with a system","A meeting between users and managers","A printed report with a summary","A list of database entities"],"It is like a conversation between two people."],
+[1,"Typing \"cp file.doc newfile.doc\" is an example of:",["Command language interaction","Menu interaction","Object-based interaction","Natural language interaction"],"The user enters an explicit statement to invoke an operation."],
+[1,"Which menu appears near the current cursor position?",["Pop-up menu","Drop-down menu","Tree menu","System menu"],"A drop-down menu opens from the top of the display."],
+[2,"Which device suits a dirty factory floor and users with limited skill?",["Touch screen","Mouse","Keyboard","Graphics tablet"],"A mouse may not be practical there."],
+[3,"Filling in today's date automatically follows which guideline?",["Defaults","Units","Captioning","Justify"],"Provide default values when appropriate."],
+[3,"A user may choose several contact methods. Which control should be used?",["Check boxes","Radio buttons","A password field","A single line caption"],"Radio buttons allow only one choice."],
+[4,"5678 is entered as 5768. What is the error?",["Transposing","Appending","Truncating","Transcripting"],"Two characters have swapped positions."],
+[4,"Checking that a student ID has hyphens in the right places is which test?",["Pictures or templates","Range","Missing data","Reasonableness"],"It tests against a standard format."],
+[4,"The weighted sum is 26 and the modulus is 10. What is the check digit?",["4","6","2","26"],"26 ÷ 10 leaves 6, and 10 − 6 = 4."],
+[5,"\"Uploading, 3 of 5 files complete\" is which type of feedback?",["Status information","Prompting cue","Error message","Warning message"],"It keeps the user informed while waiting."],
+[6,"Which dialogue guideline supports an Undo button?",["Reversal","Closure","Consistency","Shortcuts"],"Users should be able to reverse actions."],
+[6,"What does the bottom part of a dialogue diagram box contain?",["Numbers of displays that can be reached","The unique number of the display","The name of the display","The name of the programmer"],"Top: unique number. Middle: name."],
+[7,"Cookie crumbs help users by:",["Showing where they are in the site","Saving their passwords securely","Opening a new browser window","Blocking all advertisements"],"They also let users return to earlier points."],
+[7,"A web page with no parent page to return to is called:",["An orphan page","A hidden link","A modal window","A cookie crumb"],"Users must edit the URL to get back."]
+],
+written:[
+["Describe five methods of interacting with a system.",["Command language","Menu","Form","Object-based","Natural language","Examples"],"Command language interaction requires users to type explicit statements, such as a copy command. Menu interaction lets users choose from a list of options, such as a drop-down menu. Form interaction lets users fill in fields, like a paper form. Object-based interaction uses symbols such as icons to represent functions. Natural language interaction lets users communicate in everyday language, such as a voice assistant."],
+["Explain six validation tests with an example of each.",["Any six tests","Correct explanation","Example for each"],"Class test: a phone number must contain only digits. Range test: a GPA must be between 0 and 4. Size test: an IC number must have exactly 12 digits. Missing data test: every order line must have a quantity. Combinations test: a return date must be later than the loan date. Values test: a state code must come from the approved list."],
+["Explain five guidelines for designing human-computer dialogues.",["Any five of the eight guidelines","Explanation","Examples"],"Consistency: the same button label and position on every screen. Feedback: confirm that a record was saved. Error handling: detect errors and suggest how to fix them. Reversal: allow undo and ask for confirmation before deleting. Closure: show clearly when a task is complete, such as an order confirmation page."]
+]});
+
+TOPICS.push({
+no:"6", phase:4, title:"System implementation", short:"System implementation",
+blurb:"Coding, testing, four installation strategies, documentation, training, support and security.",
+take:"Test before you install, choose the installation strategy by risk and cost, and prepare the people, not only the software.",
+notes:[
+["Purpose and deliverables",`
+**Three purposes:** turn physical specifications into ==working, reliable software==; ==document== the work; ==help current and future users==.
+| Activity | Deliverables |
+| ==Coding== | Code, program documentation |
+| ==Testing== | Test plan and test data; results |
+| ==Installation== | User guides, training plan, ==installation and conversion plan== |
+| ==Documentation== | System and user documentation |
+| ==Training== | Classes, tutorials, materials, computer-based aids |
+| ==Support== | Help desk, online help, bulletin boards |`],
+["Planning tests",`
+- The ==master test plan== is developed in ==analysis==.
+- ==Unit, system and integration test plans== are developed in ==design==.
+- The actual testing is done in ==implementation==.
+**Master test plan contents:** introduction, overall plan, testing requirements, procedure control, and test-specific plans.
+A ==test case== is a scenario of transactions, queries or navigation paths that represents a ==typical, critical or abnormal== use. It should be ==repeatable==.
+The purpose of testing is to confirm that the system ==satisfies its requirements==.
+A ==testing harness== is an automated environment that reviews code for errors and standards violations.`],
+["Types of tests",`
+| | Manual | Automated |
+| ==Static== (code is not run) | Inspection | Syntax checking |
+| ==Dynamic== (code is run) | Walk-through, desk checking | Unit, integration, system test |
+| Test | Meaning |
+| ==Inspection== | Check code for predictable, ==language-specific errors== |
+| ==Walk-through== | Informal peer review of code, done often |
+| ==Desk checking== | The reviewer ==works through the code by hand== |
+| ==Unit testing== | Test ==each module alone== |
+| ==Integration testing== | Test ==modules together== as a program |
+| ==System testing== | Test ==programs together== as a system |
+| ==Stub testing== | Use a few lines of code ==in place of lower modules== not yet written |
+! Order from small to large: unit, integration, system, acceptance.`],
+["Acceptance testing",`
+==Acceptance testing==: actual users test the completed system and decide whether to accept it.
+| ==Alpha== | ==Beta== |
+| ==Simulated data== | ==Real data== |
+| Test setting | ==Real user environment== |
+**Done during alpha testing:**
+- ==Recovery==: force a failure and check that the system recovers
+- ==Security==: check protection against improper access
+- ==Stress==: try to break it, for example with many users at once
+- ==Performance==: check response in different environments
+==Refactoring== makes a program simpler after a new feature is added.
++ The slide says XP is "a technique used in refactoring". It is the other way round: refactoring is a practice used in eXtreme Programming.`],
+["Installation strategies",`
+==Installation== is the change from the current system to the new one.
+[[INSTALL]]
+| Strategy | How | Good | Bad |
+| ==Direct== | Turn off the old when the new starts | ==Least expensive== | ==Very risky== |
+| ==Parallel== | Run both until management decides | ==Safest==; outputs compared | ==Very expensive== |
+| ==Single-location== (pilot) | Try at one site first | Limits damage; learn first | Extra work for staff |
+| ==Phased== (staged) | Install part by part | Spreads risk and cost | Needs ==careful version control== |
+**Planning:** ==data conversion== must be error free, the current system may need to be shut down, and people must change how they work.
+> A hospital cannot risk losing patient data, so parallel installation suits it. A small shop replacing a simple tool may choose direct.`],
+["Documentation",`
+| Type | For | Contents |
+| ==System documentation== | ==IS staff== who maintain it | Design specifications, internal workings, functionality |
+| ==User documentation== | ==Users== | How the system works and how to use it |
+**A user's guide usually has:** preface, introduction, user interface, getting started, procedures, error messages, glossary and index.`],
+["Training and support",`
+**Training topics:** use of the system, general computer concepts, information system concepts, organisational concepts, system management, system installation.
+**Types of training:** ==resident expert, instructor-led classes, e-learning, blended learning, software help, external sources== such as vendors.
+==Support== is ongoing educational and problem-solving help for users.
+- ==Help desk==: a ==single point of contact== for user questions and problems
+- ==Automated support==: online forums, voice-response systems, knowledge bases`],
+["Why implementation fails",`
+Implementation may fail because employees ==do not use== the system or are ==dissatisfied== with it.
+**For success:** ==commitment to the project, commitment to change, meeting user expectations==.
+**Six factors that influence use:** ==user's personal stake, system characteristics, user demographics, organisational support, performance, satisfaction==.`],
+["Security",`
+- ==Malware==: Trojan horses, worms, viruses and others
+- ==External threats==: laptop theft, system penetration, ==denial of service==
+- ==The weakest link is the user==, such as failing to use or protect passwords
++ The slides list threats but few remedies. Common ones are security policies and staff training, strong passwords, antivirus software, firewalls, encryption and backups.`],
+["WebStore testing and closedown",`
+**Test categories:** ==simple functionality, multiple functionality, function chains, elective functions, emergency or crisis==.
+**Bug tracking form:** bug number, test case ID, is it replicable, effects, description, resolution, resolution date, comments.
+**Project closedown:** evaluate the team, reassign or release members, conduct ==post-project reviews==, and close the customer contract.`]
+],
+sort:{q:"Which installation strategy is it?",cats:["Direct","Parallel","Single-location","Phased"],items:[
+["Old system off tonight, new one on tomorrow",0],["Both systems run and outputs are compared",1],["Only the Kedah branch tries it first",2],["Payroll module first, leave module next month",3],["The cheapest but riskiest choice",0],["The safest but most expensive choice",1],["Also called staged installation",3],["One department is the pilot",2]]},
+quiz:[
+[0,"Which is a deliverable of installation?",["Conversion plan","Context diagram","Project charter","E-R diagram"],"Installation also produces user guides and a training plan."],
+[1,"During which SDLC phase is the master test plan developed?",["Analysis","Design","Implementation","Maintenance"],"Specific plans follow in design, and testing happens in implementation."],
+[2,"Testing each module alone is called:",["Unit testing","System testing","Integration testing","Beta testing"],"Integration testing brings modules together."],
+[2,"Which is a static, manual test?",["Inspection","Unit test","System test","Syntax checking"],"Syntax checking is static but automated."],
+[2,"Replacing lower modules with a few lines of code is:",["Stub testing","Desk checking","Stress testing","Alpha testing"],"It is useful when modules are written top-down."],
+[2,"A reviewer works through the code by hand, line by line. This is:",["Desk checking","Integration testing","Recovery testing","Syntax checking"],"The code is executed manually by the reviewer."],
+[3,"Beta testing uses:",["Real data in the real user environment","Simulated data in a test environment","No data, only a review of the code","Real data entered by programmers only"],"Alpha testing uses simulated data."],
+[3,"Unplugging the main server to see whether backup works is:",["Recovery testing","Performance testing","Security testing","Unit testing"],"The system is forced to fail to check recovery."],
+[4,"Which installation strategy is the least expensive but very risky?",["Direct","Parallel","Phased","Single-location"],"There is no old system to fall back on."],
+[4,"A bank must avoid any loss of service or data. Which strategy is safest?",["Parallel","Direct","Phased","None"],"The old system keeps running until the new one is trusted."],
+[4,"Phased installation especially needs careful:",["Version control","Colour choices","Value chain analysis","Interview planning"],"Old and new parts work together during the change."],
+[5,"Design specifications and internal workings are described in:",["System documentation","User documentation","The training plan","The project charter"],"It is written for the people who maintain the system."],
+[6,"What is a help desk?",["A single point of contact for user problems","A room where programs are written and tested","A list of frequently found program errors","A committee that selects new projects"],"It handles all inquiries about a system or for a department."],
+[7,"Which is one of the six factors that influence system use?",["User's personal stake","Number of code lines","Programming language","Colour of the interface"],"Others: system characteristics, demographics, organisational support, performance, satisfaction."],
+[8,"According to the slides, what is the weakest link in security?",["The user","The firewall","The database","The network cable"],"For example, users may not protect their passwords."]
+],
+written:[
+["Compare the four installation strategies and recommend one for a university registration system.",["Direct","Parallel","Single-location","Phased","Cost and risk of each","A justified recommendation"],"Direct installation turns off the old system when the new one starts; it is cheapest but very risky. Parallel installation runs both until the new system is trusted; it is safest but expensive. Single-location installation tries the system at one site, which limits damage and allows learning. Phased installation introduces the system in parts, which spreads risk but needs careful version control. For a university registration system, single-location installation at one faculty is suitable: problems affect fewer students, and the experience can be used before all faculties change. If the system is critical and the budget allows, parallel running for one semester is safer."],
+["Explain unit, integration, system and acceptance testing.",["Unit","Integration","System","Acceptance: alpha and beta","Order from small to large"],"Unit testing checks each module alone. Integration testing combines modules and tests them as a program, usually top-down and step by step. System testing combines all the programs and tests them as a complete system. Acceptance testing is done by actual users to decide whether to accept the system. It includes alpha testing with simulated data and beta testing with real data in the real environment."],
+["Discuss why system implementation sometimes fails and how to reduce the risk.",["Employees do not use the system","Employees are dissatisfied","Commitment to project and change","Meeting expectations","Training and support"],"Implementation fails when employees do not use the new system or are dissatisfied with it, even if the software works. This can happen when users see no personal benefit, the system performs badly, or management gives little support. To reduce the risk, management should show commitment to the project and to change, involve users early so that expectations are realistic, provide training that suits different users, and offer a help desk after installation."]
+]});
+TOPICS.push({
+no:"7", phase:5, title:"Maintaining information systems", short:"System maintenance",
+blurb:"Four types of maintenance, cost and maintainability, change requests and configuration management.",
+take:"Maintenance takes most of the budget, so design systems that are easy to understand and change.",
+notes:[
+["The maintenance process",`
+Four activities:
+1. ==Obtain== maintenance requests
+2. ==Transform== requests into changes
+3. ==Design== changes
+4. ==Implement== changes
+These ==parallel the SDLC==: planning, analysis, design and implementation. Each request starts with a System Service Request.
+**Deliverable:** a ==new version of the software== and new versions of all design documents changed.`],
+["Four types of maintenance",`
+| Type | Purpose | Example |
+| ==Corrective== | ==Repair flaws== in design, coding or implementation | Fix a wrong total on invoices |
+| ==Adaptive== | Change for ==new business needs or technology== | Update the tax calculation after a rule change |
+| ==Perfective== | ==Add features or improve performance== | Make searching faster |
+| ==Preventive== | ==Avoid future problems== | Increase field sizes before they run out |
+==Corrective== maintenance is the largest share, but it ==adds little or no value==; it only returns the system to what it should be. Adaptive, perfective and preventive maintenance can add value.
+! Ask: is it broken (corrective), has the world changed (adaptive), could it be better (perfective), or might it break later (preventive)?
++ The slides write "preventative". It means the same as preventive.`],
+["Cost and maintainability",`
+Many organisations spend ==60 to 80%== of the IS budget on maintenance, because they hold more and more ==legacy systems==.
+==Maintainability== is how easily software can be ==understood, corrected, adapted and enhanced==.
+| Factor | Effect |
+| ==Latent defects== | Unknown errors after installation ==increase== corrective work |
+| ==Number of customers== | More customers, higher cost |
+| ==Quality of documentation== | Poor documentation makes maintenance harder |
+| ==Maintenance personnel== | Skilled programmers are needed |
+| ==Tools== | Automated documentation and code tools save effort |
+| ==Well-structured programs== | Easier to understand and fix |`],
+["Organising maintenance staff",`
+| Structure | Advantage | Disadvantage |
+| ==Separate== (own maintenance group) | Formal transfer improves ==system and documentation quality== | The group may lack ==critical knowledge== of the system |
+| ==Combined== (developers also maintain) | They ==know the assumptions and decisions== behind the design | ==Documentation and testing== may suffer |
+| ==Functional== (staff in business units) | ==Vested interest==; better understanding of needs | ==Limited job mobility== and access to resources |`],
+["Measuring effectiveness",`
+Measure three things: ==number of failures==, ==time between failures==, and ==type of failure==.
+==Mean time between failures (MTBF)== tracks errors over time and shows system quality.
+- MTBF should ==increase== after installation as errors are found and fixed.
+- If it stays short, the system has serious problems.
+> A system fails every 2 days in month one and every 20 days in month six. Its MTBF is rising, so quality is improving.`],
+["Controlling requests",`
+Requests are ==prioritised by type and urgency== and judged by ==feasibility analysis==.
+**How a request is prioritised:**
+- ==Corrective==: goes to be categorised and prioritised
+- ==Adaptive or perfective==: also prioritised
+- ==Enhancement==: evaluated first. If ==not needed==, it is ended and the requester is told. If needed, it is prioritised.
+**How a request moves:**
+1. ==User== sends a change request to the ==project manager==
+2. Project manager sends it to the ==system priority board==
+3. The board returns its ==decision==
+4. Project manager ==notifies== the user
+5. ==Maintenance staff== receive the task`],
+["Configuration management",`
+==Configuration management== makes sure that ==only authorised changes== are made to the system.
+| Term | Meaning |
+| ==Baseline modules== | Modules that are ==tested, documented and approved== for the latest version |
+| ==System librarian== | Controls ==checking out and checking in== of baseline modules |
+| ==Build routines== | Instructions for building an executable system from the baseline source code |
+> A programmer checks out a module from the librarian, changes and tests it, then checks it in after approval. Two people cannot overwrite each other's work.`],
+["Automated tools",`
+| Traditional | With automated tools |
+| Most time goes to ==coding and testing== | Work is done on ==diagrams and screen designs== |
+| Documentation comes ==after==, and is often neglected | Documentation is completed ==during== maintenance |
+| Code is edited by hand | Code is ==regenerated== |
+- ==Reverse engineering==: reads source code and ==creates design-level information== such as diagrams.
+- ==Re-engineering==: reads source code, analyses it, then ==alters the system== to improve quality or performance.
+! Reverse engineering only **describes** the system. Re-engineering **changes** it.`],
+["Website maintenance",`
+- ==24/7/365==: maintain without taking the site offline
+- ==Broken links==: the most common issue
+- ==HTML validation== before publishing
+- ==Re-registration== with search engines after big content changes
+- ==Future editions==: be consistent, announce changes, and ==batch changes== together
+**Questions for the WebStore:** How much is the website worth? What does downtime cost? How reliable must it be?`]
+],
+sort:{q:"Which type of maintenance is it?",cats:["Corrective","Adaptive","Perfective","Preventive"],items:[
+["Fixing a wrong invoice total",0],["Updating tax rules after a new law",1],["Adding a dark mode that users want",2],["Enlarging ID fields before numbers run out",3],["Repairing a login crash",0],["Changing the system to support a new operating system",1],["Making reports load faster",2],["Replacing old code before it causes trouble",3]]},
+quiz:[
+[0,"What is the first activity in the maintenance process?",["Obtaining maintenance requests","Implementing the changes","Designing the changes","Transforming requests"],"Then transform, design and implement."],
+[1,"Changing a system because a new tax law was introduced is:",["Adaptive maintenance","Corrective maintenance","Perfective maintenance","Preventive maintenance"],"The environment changed; nothing was broken."],
+[1,"Which type of maintenance repairs flaws in design or coding?",["Corrective","Adaptive","Perfective","Preventive"],"It is usually the largest share of maintenance."],
+[1,"Which type of maintenance adds little or no value?",["Corrective","Perfective","Adaptive","Preventive"],"It only makes the system work as it should."],
+[1,"Speeding up a working search function is:",["Perfective","Corrective","Preventive","Adaptive"],"Perfective maintenance adds features or improves performance."],
+[2,"Many organisations spend what share of the IS budget on maintenance?",["60 to 80%","5 to 10%","20 to 30%","95 to 100%"],"Legacy systems are the main reason."],
+[2,"Unknown errors that remain after installation are called:",["Latent defects","Baseline modules","Build routines","Legacy requests"],"They increase corrective maintenance."],
+[3,"A weakness of a separate maintenance group is that it may:",["Lack critical knowledge of the system","Never receive any documentation at all","Be unable to test changes to the code","Report to the marketing department"],"Not everything can be documented and transferred."],
+[3,"Maintenance staff with a vested interest in one business unit work in which structure?",["Functional","Combined","Separate","Centralised"],"They understand the unit's needs but have limited mobility."],
+[4,"After installation, a healthy system's MTBF should:",["Increase over time","Decrease over time","Stay at zero","Change at random"],"Failures become less frequent as errors are fixed."],
+[5,"Who decides the priority of a change request in the slides' process?",["System priority board","Maintenance staff","System users","System librarian"],"The project manager passes the request to the board."],
+[6,"Who controls the checking out and checking in of baseline modules?",["System librarian","Project sponsor","Help desk","Product owner"],"This prevents unauthorised changes."],
+[6,"Configuration management ensures that:",["Only authorised changes are made","All users receive free training","Every request is approved quickly","The website has no advertising"],"It controls versions of the system."],
+[7,"A tool reads source code and produces design diagrams without changing the system. This is:",["Reverse engineering","Re-engineering","Refactoring","Code generation"],"Re-engineering goes on to alter the system."],
+[8,"What is the most common website maintenance issue?",["Broken links","Long mission statements","Missing project charters","Too many entity types"],"Links should be checked regularly."]
+],
+written:[
+["Explain the four types of maintenance with an example for each.",["Corrective","Adaptive","Perfective","Preventive","Examples"],"Corrective maintenance repairs flaws in design, coding or implementation, such as fixing a wrong total. Adaptive maintenance changes the system to suit new business needs or technology, such as updating tax rules. Perfective maintenance adds features or improves performance, such as faster searching. Preventive maintenance avoids future problems, such as enlarging a field before it is full. Corrective work adds little value because it only makes the system work as intended."],
+["Discuss four factors that influence the maintainability of a system.",["Latent defects","Number of customers","Documentation quality","Personnel","Tools","Well-structured programs"],"Latent defects are unknown errors that remain after installation; more of them means more corrective work. Documentation quality matters because programmers must understand the system before changing it. Skilled personnel can find and fix problems faster. Well-structured programs are easier to understand and repair, so changes cause fewer new errors. Organisations should therefore test well, keep documentation up to date, and follow good design practices from the start."],
+["Explain configuration management and its importance.",["Definition","Baseline modules","System librarian","Build routines","Importance: control and version consistency"],"Configuration management ensures that only authorised changes are made to a system. Baseline modules are tested, documented and approved for the latest version. The system librarian controls checking modules out and in, so two programmers do not overwrite each other's work. Build routines give the instructions for constructing the executable system from baseline source code. This matters because uncontrolled changes can introduce errors, mix up versions and make it impossible to return to a working system."]
+]});
+const CARDS=[
+[["Systems analyst","The role most responsible for analysing and designing information systems."],["SDLC","Traditional methodology with five phases: planning, analysis, design, implementation, maintenance."],["Logical and physical design","Logical: independent of platform. Physical: technology-specific details."],["Agile: three principles","Adaptive, people-focused, self-adaptive processes."],["Sprint","The main unit of Scrum, lasting two weeks to a month."],["Three Scrum roles","Product owner, development team, scrum master."],["Three Scrum artifacts","Product backlog, sprint backlog, increment."],["Inheritance","Subclasses receive the properties of their superclass."],["RUP phases","Inception, elaboration, construction, transition."]],
+[["Project charter","Short, high-level document for the customer that describes what the project will deliver."],["Project workbook","Online repository of all project documents."],["Work breakdown structure","Dividing a project into manageable tasks in logical order."],["PERT formula","ET = (o + 4r + p) ÷ 6"],["Critical path","The sequence of activities with no slack that decides the shortest project time."],["Slack time","How long an activity can be delayed without delaying the project. TL − TE."],["COCOMO","A model that estimates cost using historical data and project characteristics."],["Project closedown activities","Close down the project, conduct post-project reviews, close the customer contract."]],
+[["Value chain analysis","Studying where activities add value and cost in an organisation."],["Incremental commitment","Reviewing and justifying the project again after each phase."],["Mission statement","Makes clear what business a company is in."],["Three competitive strategies","Low-cost producer, product differentiation, product focus or niche."],["Top-down planning","Starts from the information needs of the whole organisation."],["Bottom-up planning","Starts from operational problems or opportunities."],["Affinity clustering","Arranging a matrix so that related items are next to each other."],["Weighted score","Weight × rating, added up for each alternative."]],
+[["Baseline Project Plan","Best estimate of scope, benefits, costs, risks and resources."],["Six feasibility types","Economic, technical, operational, schedule, legal and contractual, political."],["Tangible and intangible","Tangible can be measured in money with certainty. Intangible cannot."],["TCO","Cost of acquiring a system plus its ongoing use and maintenance."],["Present value formula","PV = Y × 1 ÷ (1 + i)ⁿ"],["NPV","Present value of benefits minus present value of costs."],["ROI","Overall NPV ÷ NPV of all costs."],["Break-even ratio","(Yearly NPV cash flow − overall NPV cash flow) ÷ yearly NPV cash flow."],["Walk-through roles","Coordinator, presenter, user, secretary, standards bearer, maintenance oracle."]],
+[["Five analyst characteristics","Impertinence, impartiality, relax constraints, attention to detail, reframing."],["Open-ended question","A question with no prespecified answers."],["NGT","Members generate ideas alone, then pool and prioritise them with a facilitator."],["JAD","Intensive meetings where users, managers and analysts specify requirements together."],["Scribe","The person who takes detailed notes in a JAD session."],["Evolutionary prototype","It grows into the actual production system."],["Throwaway prototype","A quick mock-up that is not kept."],["BPR","Radical change in business processes for breakthrough improvement."],["Informal system","The way the work is really done."]],
+[["Process (DFD)","Work performed on data. Labelled with a verb phrase."],["Data store","Data at rest. Labelled with a noun phrase."],["Miracle","A process with only outputs."],["Black hole","A process with only inputs."],["Context diagram","The whole system as one process, with external entities and main flows."],["Level-0 diagram","The major processes, data flows and data stores."],["Balancing","Conserving inputs and outputs when a process is decomposed."],["Primitive DFD","The lowest level of decomposition."],["Gap analysis","Finding differences between sets of DFDs or within one DFD."],["Indifferent condition","A condition whose value does not affect the action."]],
+[["Entity type and instance","Type: a collection sharing properties. Instance: a single occurrence."],["Candidate key","Attribute or combination that uniquely identifies each instance."],["Multivalued attribute","May have more than one value for each instance. Shown in { }."],["Derived attribute","Calculated from related values. Shown in [ ]."],["Degree","The number of entity types in a relationship."],["Associative entity","Links entity instances and has its own attributes."],["Cardinality","Number of instances of B that can or must be linked with each A."],["Disjoint and overlap","Disjoint: only one subtype. Overlap: two or more subtypes."],["Total and partial","Total: every instance belongs to a subtype. Partial: it need not."],["Four business rules","Entity integrity, referential integrity, domains, triggering operations."]],
+[["Functional dependency","A → B: each value of A determines one value of B."],["1NF","No multivalued attributes, and unique rows."],["2NF","1NF, and every nonkey attribute depends on the whole primary key."],["3NF","2NF, with no transitive dependencies between nonkey attributes."],["Foreign key","A nonkey attribute that is a primary key in another relation."],["1:N relationship in tables","Key of the one side becomes a foreign key on the many side."],["M:N relationship in tables","Create a new relation with a composite key."],["Synonym and homonym","Synonym: two names, one attribute. Homonym: one name, different attributes."],["Denormalization","Splitting or combining relations to improve speed."],["Three file organisations","Sequential, indexed, hashed."]],
+[["Form and report","A form has areas to fill in. A report has only predefined data."],["Exception report","Highlights data outside the normal range."],["Drill-down report","Gives details behind a summary value."],["Ad hoc report","Answers an unplanned request."],["Wireframe","A simple layout showing where elements go on a screen."],["Three usability characteristics","Speed, accuracy, satisfaction."],["Learnability","How difficult a task is for a first-time user."],["Memorability","How easily users remember the steps after time away."],["Stylesheet-based HTML","Separates content from formatting."]],
+[["Five interaction methods","Command language, menu, form, object-based, natural language."],["Appending and truncating","Appending adds characters. Truncating loses characters."],["Transcripting and transposing","Transcripting enters wrong data. Transposing reverses the order."],["Check digit","10 − remainder of the weighted sum ÷ 10, added to the end."],["Three types of feedback","Status information, prompting cues, error or warning messages."],["Closure","Dialogues have a beginning, middle and end."],["Reversal","Users can undo actions, and deletion is confirmed."],["Dialogue diagram box","Top: reference number. Middle: name. Bottom: displays that can be reached."],["Cookie crumbs","Links showing where a user is and has been within a site."]],
+[["Unit testing","Testing each module alone."],["Integration testing","Testing the modules of a program together."],["System testing","Testing all programs of a system together."],["Stub testing","Using a few lines of code in place of lower modules."],["Alpha and beta testing","Alpha: simulated data. Beta: real data in the real environment."],["Direct installation","Old off when new on. Cheapest and riskiest."],["Parallel installation","Run both systems. Safest and most expensive."],["Single-location installation","Try the system at one site first."],["Phased installation","Install part by part. Needs version control."],["Help desk","A single point of contact for user questions and problems."]],
+[["Corrective maintenance","Repairs flaws in design, coding or implementation."],["Adaptive maintenance","Changes for new business needs or technology."],["Perfective maintenance","Adds features or improves performance."],["Preventive maintenance","Avoids possible future problems."],["Maintainability","How easily software can be understood, corrected, adapted and enhanced."],["MTBF","Mean time between failures. It should rise over time."],["Configuration management","Ensures that only authorised changes are made."],["Baseline module","Tested, documented and approved for the latest version."],["Reverse engineering","Reads source code and creates design-level information."],["Re-engineering","Reads source code, then alters the system to improve it."]]
+];
+
+/* Figures drawn for these notes */
+const box=(x,y,w,h,t,c='')=>`<rect class="b ${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/><text x="${x+w/2}" y="${y+h/2+5}">${t}</text>`;
+const ar=(d,c='')=>`<path class="l ${c}" d="${d}" marker-end="url(#ah)"/>`;
+const svg=(w,h,label,s)=>`<figure class="fig"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" style="max-width:${w}px"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="a" d="M0 0L10 5L0 10z"/></marker></defs>${s}</svg></figure>`;
+const FIG={
+SDLC:svg(600,290,'The SDLC as a circle: planning, analysis, design, implementation, maintenance, then planning again',
+ box(235,10,130,46,'Planning','hi')+box(440,95,130,46,'Analysis')+box(375,220,140,46,'Design')+box(85,220,160,46,'Implementation')+box(30,95,130,46,'Maintenance')+
+ ar('M365 40L438 92')+ar('M500 141L462 217')+ar('M375 243L248 243')+ar('M140 220L105 144')+ar('M160 94L232 42')),
+CPM:svg(620,230,'Network diagram. A leads to B and C. B leads to D. C leads to E. D and E lead to F. Critical path is A, B, D, F.',
+ [['A',60,115,'3',1],['B',200,55,'4',1],['C',200,175,'2',0],['D',370,55,'5',1],['E',370,175,'3',0],['F',540,115,'2',1]].map(([n,x,y,t,c])=>`<circle class="b ${c?'hi':''}" cx="${x}" cy="${y}" r="27"/><text class="${c?'ht':''}" x="${x}" y="${y}">${n}</text><text class="s ${c?'ht':''}" x="${x}" y="${y+15}">${t} wk</text>`).join('')+
+ ar('M85 104L172 67','cp')+ar('M85 126L172 163')+ar('M227 55L340 55','cp')+ar('M227 175L340 175')+ar('M396 64L513 104','cp')+ar('M396 166L513 126')+'<text class="s" x="290" y="222">Thick line and yellow circles: critical path</text>'),
+DFD:svg(620,250,'DFD example: Student sends Loan Request to process 1.0 Approve Loan, which stores Loan Details in the Loan File and returns Loan Slip to Student',
+ box(20,40,120,56,'STUDENT')+`<rect class="b hi" x="270" y="25" width="130" height="92" rx="16"/><path class="l" d="M270 50H400"/><text class="ht" x="335" y="43">1.0</text><text class="ht" x="335" y="80">Approve</text><text class="ht" x="335" y="99">Loan</text>`+
+ ar('M140 56L268 56')+'<text class="s" x="204" y="48">Loan Request</text>'+ar('M270 88L142 88')+'<text class="s" x="204" y="106">Loan Slip</text>'+
+ ar('M335 117L335 168')+'<text class="s" x="390" y="148">Loan Details</text>'+'<path class="b" d="M440 170H250V210H440M282 170V210"/><text x="266" y="195">D1</text><text x="360" y="195">Loan File</text>'+
+ '<text class="s" x="80" y="118">Source/sink</text><text class="s" x="470" y="75">Process</text><text class="s" x="490" y="195">Data store</text><text class="s" x="204" y="24">Data flow</text>'),
+ERD:svg(620,210,'Crow foot symbols: mandatory one is two bars, mandatory many is a bar and crow foot, optional one is a circle and bar, optional many is a circle and crow foot',
+ [['Mandatory one',10,'bb'],['Mandatory many',165,'bm'],['Optional one',320,'ob'],['Optional many',475,'om']].map(([t,x,k])=>{const y=45,e=x+80;return `<path class="l" d="M${x} ${y}H${e}"/>${box(e,y-22,46,44,'')}`+(k[1]==='m'?`<path class="l" d="M${e-20} ${y}L${e} ${y-13}M${e-20} ${y}L${e} ${y+13}"/>`:`<path class="l" d="M${e-12} ${y-11}V${y+11}"/>`)+(k[0]==='b'?`<path class="l" d="M${e-(k[1]==='m'?28:22)} ${y-11}V${y+11}"/>`:`<circle class="b" cx="${e-(k[1]==='m'?28:24)}" cy="${y}" r="7"/>`)+`<text class="s" x="${x+60}" y="${y+46}">${t}</text>`}).join('')+
+ box(90,135,130,46,'CUSTOMER')+box(400,135,110,46,'ORDER')+'<path class="l" d="M220 158H400M232 147V169M242 147V169M380 158L400 145M380 158L400 171"/><circle class="b" cx="371" cy="158" r="7"/><text class="s" x="305" y="148">Places</text>'),
+INSTALL:`<div class="inst">${[['Direct',[['Old',0,50,0]],[['New',50,50,1]]],['Parallel',[['Old',0,75,0]],[['New',45,55,1]]],['Single-location',[['Site 1: old',0,40,0],['new',40,60,1]],[['Site 2: old',0,70,0],['new',70,30,1]]],['Phased',[['Old parts',0,80,0]],[['Part 1',35,65,1],['','',0,2]],[['Part 2',60,40,1]]]].map(([n,...rows])=>`<div class="ir"><b>${n}</b><div>${rows.map(r=>`<div class="it">${r.filter(c=>c[2]).map(([t,l,w,k])=>`<span class="${k?'n':'o'}" style="left:${l}%;width:${w}%">${t}</span>`).join('')}</div>`).join('')}</div></div>`).join('')}<p class="muted" style="margin:6px 0 0">Time runs from left to right.</p></div>`
+};
+/* Calculation practice: each maker returns {q, parts:[[label, answer, tolerance, unit]], steps} */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),F=(n,d=2)=>Number(n).toLocaleString('en-MY',{maximumFractionDigits:d,minimumFractionDigits:0});
+const CALC=[
+{id:'pert',name:'PERT expected time',ref:'Topic 2',rule:'ET = (o + 4r + p) ÷ 6',make(){const o=R(1,5),r=o+R(1,4),p=r+R(1,8),e=(o+4*r+p)/6;return{q:`An activity has an optimistic time of <b>${o}</b>, a realistic time of <b>${r}</b> and a pessimistic time of <b>${p}</b> weeks. What is the expected time?`,parts:[['Expected time (weeks)',e,.011]],steps:[`ET = (${o} + 4 × ${r} + ${p}) ÷ 6`,`ET = ${o+4*r+p} ÷ 6`,`ET = ${F(e)} weeks`]}}},
+{id:'cpm',name:'Critical path and slack',ref:'Topic 2',rule:'Earliest: take the largest. Latest: take the smallest. Slack = TL − TE',make(){let a,b,c,d,e,f;do{a=R(2,6);b=R(3,8);c=R(1,5);d=R(3,8);e=R(1,5);f=R(1,5)}while(b+d<=c+e);const T=a+b+d+f,te=a+c,tl=a+b+d-e;return{q:`Find the project duration and the slack of activity C.<div class="tw"><table><thead><tr><th>Activity</th><th>Comes after</th><th>Weeks</th></tr></thead><tbody>${[['A','none',a],['B','A',b],['C','A',c],['D','B',d],['E','C',e],['F','D and E',f]].map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,parts:[['Project duration (weeks)',T,.01],['Slack of C (weeks)',tl-te,.01]],steps:[`Path A, B, D, F = ${a} + ${b} + ${d} + ${f} = ${T}`,`Path A, C, E, F = ${a} + ${c} + ${e} + ${f} = ${a+c+e+f}`,`The longest path is critical: A, B, D, F. Duration = ${T} weeks`,`TE of C = ${a} + ${c} = ${te}`,`TL of C = ${T} − ${f} − ${e} = ${tl}`,`Slack of C = ${tl} − ${te} = ${tl-te} weeks`]}}},
+{id:'pv',name:'Present value',ref:'Topic 3b',rule:'PV = Y × 1 ÷ (1 + i)ⁿ',make(){const y=R(2,40)*500,i=[5,8,10,12][R(0,3)],n=R(1,4),k=(1+i/100)**n,v=y/k;return{q:`What is the present value of <b>RM${F(y)}</b> received in <b>${n}</b> year${n>1?'s':''} at a discount rate of <b>${i}%</b>?`,parts:[['Present value (RM)',v,Math.max(1,v*.0015)]],steps:[`(1 + ${i/100})^${n} = ${k.toFixed(4)}`,`PV = ${F(y)} ÷ ${k.toFixed(4)}`,`PV = RM${F(v)}`]}}},
+{id:'roi',name:'NPV and ROI',ref:'Topic 3b',rule:'NPV = benefits − costs. ROI = NPV ÷ costs',make(){const c=R(4,20)*10000,b=c+R(1,12)*5000,v=b-c;return{q:`In present values, a project has total benefits of <b>RM${F(b)}</b> and total costs of <b>RM${F(c)}</b>. Find the overall NPV and the ROI.`,parts:[['Overall NPV (RM)',v,1],['ROI (%)',v/c*100,.6]],steps:[`NPV = ${F(b)} − ${F(c)} = RM${F(v)}`,`ROI = ${F(v)} ÷ ${F(c)} = ${(v/c).toFixed(3)}`,`ROI = ${F(v/c*100,1)}%`]}}},
+{id:'bep',name:'Break-even point',ref:'Topic 3b',rule:'Ratio = (yearly − overall) ÷ yearly, in the first year the overall is positive',make(){let c,y,o,k;do{c=R(6,20)*10;y=[0,1,2,3].map(j=>R(4,9)*10-j*2);let s=-c;o=y.map(v=>s+=v);k=o.findIndex(v=>v>0)}while(k<1||o[k-1]===0);const r=(y[k]-o[k])/y[k],t=k+r;return{q:`Cash flows are in present value, RM thousand. The one-time cost is <b>${c}</b>. In how many years does the project break even?<div class="tw"><table><thead><tr><th>Year</th><th>Yearly</th><th>Overall</th></tr></thead><tbody><tr><td>0</td><td>−${c}</td><td>−${c}</td></tr>${y.map((v,j)=>`<tr><td>${j+1}</td><td>${v}</td><td>${o[j]<0?'−'+-o[j]:o[j]}</td></tr>`).join('')}</tbody></table></div>`,parts:[['Break-even (years)',t,.06]],steps:[`The overall figure first becomes positive in year ${k+1}`,`Ratio = (${y[k]} − ${o[k]}) ÷ ${y[k]} = ${r.toFixed(2)}`,`Break-even = ${k} + ${r.toFixed(2)} = ${t.toFixed(2)} years`]}}},
+{id:'wgt',name:'Weighted multicriteria analysis',ref:'Topic 3a',rule:'Score = weight × rating, then add',make(){const w=[[50,30,20],[40,35,25],[60,25,15]][R(0,2)],r=[0,1,2].map(()=>R(1,5)),n=['Ease of use','Cost','Support'],s=w.map((x,j)=>x*r[j]),t=s.reduce((a,b)=>a+b);return{q:`Find the total weighted score of this option.<div class="tw"><table><thead><tr><th>Criterion</th><th>Weight</th><th>Rating</th></tr></thead><tbody>${n.map((x,j)=>`<tr><td>${x}</td><td>${w[j]}</td><td>${r[j]}</td></tr>`).join('')}</tbody></table></div>`,parts:[['Total score',t,.01]],steps:[...n.map((x,j)=>`${x}: ${w[j]} × ${r[j]} = ${s[j]}`),`Total = ${s.join(' + ')} = ${t}`]}}},
+{id:'chk',name:'Check digit',ref:'Topic 5c',rule:'Weights 1, 2, 1, 2, 1 from the right. Check digit = 10 − remainder',make(){let d,s;do{d=[R(1,9),R(0,9),R(0,9),R(0,9),R(0,9)];s=d.reduce((a,x,j)=>a+x*(j%2?2:1),0)}while(s%10===0);const c=10-s%10;return{q:`Find the check digit for part number <b>${d.join('')}</b>, using weights 1, 2, 1, 2, 1 and modulus 10.`,parts:[['Check digit',c,.01]],steps:[`${d.map((x,j)=>`${x}×${j%2?2:1}`).join(' + ')} = ${s}`,`${s} ÷ 10 leaves a remainder of ${s%10}`,`Check digit = 10 − ${s%10} = ${c}`,`Full number: ${d.join('')}${c}`]}}},
+{id:'rule',name:'Number of decision rules',ref:'Topic 4b',rule:'Multiply the number of values of each condition',make(){const v=Array.from({length:R(2,4)},()=>R(2,4)),t=v.reduce((a,b)=>a*b);return{q:`A decision table has <b>${v.length}</b> conditions with <b>${v.slice(0,-1).join(', ')} and ${v.at(-1)}</b> possible values. How many rules are there before simplifying?`,parts:[['Number of rules',t,.01]],steps:[`${v.join(' × ')} = ${t}`]}}}
+];
+
+</script>
+<script>
+{
+const app=document.getElementById('app'),KEY='ims611';
+let S={done:{},best:{},wrong:{},known:{},text:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const BANK=TOPICS.flatMap((t,ti)=>t.quiz.map((q,qi)=>({id:ti+'-'+qi,t:ti,sec:q[0],q:q[1],tf:!Array.isArray(q[2]),opts:Array.isArray(q[2])?q[2]:null,ans:Array.isArray(q[2])?q[2][0]:(q[2]?'True':'False'),why:q[3]})));
+
+/* notes markup to HTML */
+const inline=s=>esc(s).replace(/==(.+?)==/g,'<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function md(src){let out='',mode='',buf=[];
+  const flush=()=>{if(!buf.length)return;
+    if(mode==='ul'||mode==='ol')out+=`<${mode}>${buf.map(x=>`<li>${inline(x)}</li>`).join('')}</${mode}>`;
+    if(mode==='t'){const r=buf.map(x=>x.replace(/^\||\|$/g,'').split('|').map(c=>inline(c.trim())));out+=`<div class="tw"><table><thead><tr>${r[0].map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+    buf=[];mode=''};
+  const push=(m,v)=>{if(mode!==m)flush();mode=m;buf.push(v)};
+  for(const l of src.trim().split('\n')){let m;
+    if(l.startsWith('- '))push('ul',l.slice(2));
+    else if(m=l.match(/^\d+\. (.*)/))push('ol',m[1]);
+    else if(l.startsWith('|'))push('t',l);
+    else{flush();
+      if(l.startsWith('> '))out+=`<div class="eg"><b>Example:</b> ${inline(l.slice(2))}</div>`;
+      else if(l.startsWith('! '))out+=`<div class="tip"><b>Exam tip:</b> ${inline(l.slice(2))}</div>`;
+      else if(l.startsWith('+ '))out+=`<div class="xt"><b>Note:</b> ${inline(l.slice(2))}</div>`;
+      else if(l.startsWith('[['))out+=FIG[l.slice(2,-2)];
+      else if(l.trim())out+=`<p>${inline(l)}</p>`}}
+  flush();return out}
+
+const doneCount=i=>TOPICS[i].notes.filter((_,j)=>S.done[i+'-'+j]).length;
+const wrongs=()=>BANK.filter(q=>S.wrong[q.id]);
+
+/* HOME */
+const PHASES=['Foundations','Planning','Analysis','Design','Implementation','Maintenance'];
+function home(){
+  const next=TOPICS.findIndex((t,i)=>doneCount(i)<t.notes.length),started=Object.keys(S.done).length>0,n=next<0?0:next;
+  app.innerHTML=`<section class="blue"><div class="wrap hero"><div class="lead"><div><h1>Systems Analysis and Design</h1><p>Twelve sets of notes arranged by SDLC phase, each with a quiz, a sorting game and written questions.</p></div><a class="btn hi" href="#topic-${n+1}">${started?'Continue':'Start'} topic ${TOPICS[n].no}</a></div>
+  <div class="phases">${PHASES.map((p,k)=>`<section><h2>${p}</h2>${TOPICS.map((t,i)=>{if(t.phase!==k)return '';const d=doneCount(i),b=S.best[i];return `<a class="node" href="#topic-${i+1}"><strong>${t.no}. ${t.short}</strong><span><small>${d} of ${t.notes.length} done${b!=null?`, quiz ${b}%`:''}</small><span class="bar" style="display:block;margin-top:6px"><i style="width:${d/t.notes.length*100}%"></i></span></span></a>`}).join('')}</section>`).join('')}</div></div></section>
+  <div class="wrap ways">
+  <section><h2>Cover the key words</h2><p>Open a topic and press “Hide key words”. Say each term from memory, then tap to check it.</p><a class="btn line" href="#topic-${n+1}">Open notes</a></section>
+  <section><h2>Test yourself</h2><p>${BANK.length} questions with explained answers. Practise one by one or sit a timed exam.</p><a class="btn line" href="#quiz">Set up a quiz</a></section>
+  <section><h2>Flip the cards</h2><p>${CARDS.flat().length} key terms. Cards you find hard keep coming back.</p><a class="btn line" href="#cards">Open flashcards</a></section>
+  <section><h2>Practise calculations</h2><p>${CALC.length} types, including PERT, critical path and present value, with new numbers every time.</p><a class="btn line" href="#calc">Open calculations</a></section></div>`}
+
+/* CALCULATIONS */
+let calcT='pert';
+function calc(){app.innerHTML=`<div class="wrap stage"><h1>Calculations</h1><p>Choose a type, work it out on paper, then check your answer. The steps are shown after you check.</p><div class="row" id="ct">${CALC.map(c=>`<button class="pill" data-c="${c.id}" aria-pressed="${c.id===calcT}">${c.name}</button>`).join('')}</div><div id="cq"></div></div>`;
+  app.querySelectorAll('#ct .pill').forEach(b=>b.onclick=()=>{calcT=b.dataset.c;app.querySelectorAll('#ct .pill').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  const box=document.getElementById('cq');
+  function draw(){const c=CALC.find(x=>x.id===calcT),p=c.make();
+    box.innerHTML=`<h2 style="margin-top:32px">${c.name}</h2><p class="muted">${c.ref}</p><div class="eg"><b>Rule:</b> ${c.rule}</div><div>${p.q}</div><form>${p.parts.map(([l],j)=>`<p><label for="an${j}"><b>${l}</b></label><br><input id="an${j}" inputmode="decimal" autocomplete="off" class="num-in"> <span id="re${j}" role="status"></span></p>`).join('')}<div class="row"><button class="btn">Check my answer</button><button type="button" class="btn line" id="nq">New numbers</button></div></form><div id="st"></div>`;
+    document.getElementById('nq').onclick=draw;
+    box.querySelector('form').onsubmit=e=>{e.preventDefault();let empty=false;p.parts.forEach(([l,a,t],j)=>{const raw=document.getElementById('an'+j).value.replace(/[^0-9.\-]/g,''),re=document.getElementById('re'+j);if(raw===''||isNaN(+raw)){re.textContent='Enter a number first.';re.className='';empty=true;return}const ok=Math.abs(+raw-a)<=t;re.textContent=ok?'Correct':'Not quite';re.className=ok?'ans ok':'ans no'});
+      if(!empty)document.getElementById('st').innerHTML=`<div class="tip"><b>Steps</b><ol style="margin:.4em 0;padding-left:1.3em">${p.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>`}}
+  draw()}
+
+/* TOPIC */
+function topic(i){const t=TOPICS[i];
+  app.innerHTML=`<section class="blue top"><div class="wrap"><h1>${t.no}. ${t.title}</h1><p>${t.blurb}</p></div></section>
+  <div class="wrap cols"><aside aria-label="On this page"><h3 style="padding:0 10px 8px">On this page</h3>${t.notes.map((s,j)=>`<a href="#" data-go="s${j}" class="${S.done[i+'-'+j]?'done':''}">${s[0]}</a>`).join('')}<a href="#" data-go="sort">Sorting game</a><a href="#" data-go="written">Written questions</a><a href="#" data-go="key">Answer key</a></aside>
+  <article><div class="tool row noprint"><button class="btn line" id="hide" aria-pressed="false">Hide key words</button><button class="btn" id="tq">Quiz on this topic</button></div>
+  ${t.notes.map((s,j)=>`<section class="sec" id="s${j}"><h2>${s[0]}</h2>${md(s[1])}<label class="chk noprint"><input type="checkbox" data-done="${j}" ${S.done[i+'-'+j]?'checked':''}> I know this section</label></section>`).join('')}
+  <section class="sec"><h2>Key takeaway</h2><p style="font-size:1.2rem">${t.take}</p></section>
+  <section class="sec" id="sort"><h2>Sorting game</h2><p>${t.sort.q}</p><div id="sg"></div></section>
+  <section class="sec" id="written"><h2>Written questions</h2><p>Write your answer first. Then open the model answer and tick the points you covered.</p>
+  ${t.written.map((w,k)=>`<div class="item"><h3 style="margin-top:10px">${w[0]}</h3><textarea id="w${i}-${k}" aria-label="Your answer to: ${esc(w[0]).replace(/"/g,'&quot;')}" placeholder="Your answer">${esc(S.text[i+'-'+k]||'')}</textarea><button class="btn line" data-model="${k}" aria-expanded="false">Show model answer</button><div id="m${k}" hidden><p><b>Points to include</b> <span class="muted" data-count></span></p>${w[1].map(p=>`<div><label class="chk" style="font-weight:400"><input type="checkbox" data-pt> ${p}</label></div>`).join('')}<div class="eg"><b>Model answer:</b> ${w[2]}</div></div></div>`).join('')}</section>
+  <section class="sec" id="key"><h2>Answer key</h2><p>All ${t.quiz.length} quiz questions for this topic. Open one to see its answer.</p>${BANK.filter(q=>q.t===i).map((q,k)=>`<details><summary>${k+1}. ${q.tf?'True or false: ':''}${esc(q.q)}</summary><p><b>${esc(q.ans)}</b>. ${esc(q.why)}</p></details>`).join('')}</section>
+  <div class="row" style="padding-top:28px;justify-content:space-between">${i?`<a class="btn line" href="#topic-${i}">${TOPICS[i-1].no}. ${TOPICS[i-1].short}</a>`:'<span></span>'}${i<TOPICS.length-1?`<a class="btn" href="#topic-${i+2}">${TOPICS[i+1].no}. ${TOPICS[i+1].short}</a>`:`<a class="btn" href="#quiz">Quiz on all topics</a>`}</div></article></div>`;
+  const art=app.querySelector('article');
+  app.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView()});
+  app.querySelectorAll('.sec').forEach(s=>s.style.scrollMarginTop='132px');
+  app.querySelectorAll('[data-done]').forEach(c=>c.onchange=()=>{const k=i+'-'+c.dataset.done;c.checked?S.done[k]=1:delete S.done[k];save();app.querySelector(`[data-go=s${c.dataset.done}]`).classList.toggle('done',c.checked)});
+  const marks=art.querySelectorAll('mark'),hide=document.getElementById('hide');
+  hide.onclick=()=>{const on=art.classList.toggle('cover');hide.setAttribute('aria-pressed',on);hide.textContent=on?'Show key words':'Hide key words';marks.forEach(m=>{m.classList.remove('show');if(on){m.tabIndex=0;m.setAttribute('role','button');m.setAttribute('aria-label','Hidden key word. Press to reveal.')}else{m.removeAttribute('tabindex');m.removeAttribute('role');m.removeAttribute('aria-label')}})};
+  const flip=m=>{if(!art.classList.contains('cover'))return;const s=m.classList.toggle('show');s?m.removeAttribute('aria-label'):m.setAttribute('aria-label','Hidden key word. Press to reveal.')};
+  marks.forEach(m=>{m.onclick=()=>flip(m);m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(m)}}});
+  document.getElementById('tq').onclick=()=>{pending={pool:BANK.filter(q=>q.t===i),mode:'practice',label:t.short,ti:i};location.hash='quiz'};
+  app.querySelectorAll('textarea').forEach((x,k)=>x.oninput=()=>{S.text[i+'-'+k]=x.value;save()});
+  app.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>{const m=document.getElementById('m'+b.dataset.model);m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);b.textContent=m.hidden?'Show model answer':'Hide model answer'});
+  t.written.forEach((w,k)=>{const m=document.getElementById('m'+k),p=m.querySelectorAll('[data-pt]'),c=m.querySelector('[data-count]'),u=()=>c.textContent=`(${[...p].filter(x=>x.checked).length} of ${p.length} covered)`;p.forEach(x=>x.onchange=u);u()});
+  sortGame(t.sort)}
+
+function sortGame(g){const box=document.getElementById('sg');let left=g.items.length,first=0;
+  box.innerHTML=shuffle(g.items).map(([txt,c])=>`<div class="item" data-c="${c}"><p>${txt}</p><div class="row">${g.cats.map((x,k)=>`<button class="pill" data-k="${k}">${x}</button>`).join('')}</div></div>`).join('')+`<p id="sgr" role="status"><b>${left} left to sort</b></p><button class="btn line" id="again">Shuffle and restart</button>`;
+  box.querySelectorAll('.item').forEach(it=>{let tries=0;it.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{tries++;const ok=b.dataset.k===it.dataset.c;b.classList.add(ok?'ok':'no');b.disabled=true;
+    if(ok){it.querySelectorAll('.pill').forEach(x=>x.disabled=true);left--;if(tries===1)first++}
+    document.getElementById('sgr').innerHTML=`<b>${ok?'Correct.':'Not that one. Try again.'} ${left?left+' left to sort':`Finished: ${first} of ${g.items.length} right first time.`}</b>`})});
+  document.getElementById('again').onclick=()=>sortGame(g)}
+
+/* QUIZ */
+let pending=null,timer=null,keys=null;
+function quizSetup(){if(pending){const p=pending;pending=null;return run(p)}
+  const w=wrongs();let sel=new Set(TOPICS.map((_,i)=>i)),num=20,mode='practice';
+  app.innerHTML=`<div class="wrap stage"><h1>Set up a quiz</h1>
+  <fieldset><legend>Topics</legend><div class="row" id="qt">${TOPICS.map((t,i)=>`<button class="pill" aria-pressed="true" data-i="${i}">${t.no}. ${t.short}</button>`).join('')}</div><button class="pill" id="none" style="margin-top:10px">Clear all</button></fieldset>
+  <fieldset><legend>Number of questions</legend><div class="row" id="qn">${[10,20,40,'All'].map(n=>`<button class="pill" aria-pressed="${n===20}" data-n="${n}">${n}</button>`).join('')}</div></fieldset>
+  <fieldset><legend>Style</legend><div class="row" id="qm"><button class="pill" aria-pressed="true" data-m="practice">Practice: answer after each question</button><button class="pill" aria-pressed="false" data-m="exam">Exam: timed, answers at the end</button></div></fieldset>
+  <div class="row"><button class="btn" id="go"></button>${w.length?`<button class="btn line" id="mist">Practise my ${w.length} mistake${w.length>1?'s':''}</button>`:''}</div></div>`;
+  const go=document.getElementById('go'),upd=()=>{const pool=BANK.filter(q=>sel.has(q.t)).length,n=num==='All'?pool:Math.min(num,pool);go.disabled=!pool;go.textContent=pool?`Start ${n} questions`:'Choose a topic';document.getElementById('none').textContent=sel.size?'Clear all':'Select all'};
+  const pt=()=>document.querySelectorAll('#qt .pill').forEach(b=>b.setAttribute('aria-pressed',sel.has(+b.dataset.i)));
+  document.querySelectorAll('#qt .pill').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);pt();upd()});
+  document.getElementById('none').onclick=()=>{sel=sel.size?new Set():new Set(TOPICS.map((_,i)=>i));pt();upd()};
+  const one=(id,f)=>document.querySelectorAll(id+' .pill').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' .pill').forEach(x=>x.setAttribute('aria-pressed',x===b));f(b);upd()});
+  one('#qn',b=>num=b.dataset.n==='All'?'All':+b.dataset.n);one('#qm',b=>mode=b.dataset.m);
+  go.onclick=()=>{const p=shuffle(BANK.filter(q=>sel.has(q.t)));run({pool:num==='All'?p:p.slice(0,num),mode,label:sel.size===1?TOPICS[[...sel][0]].short:'Mixed topics'})};
+  if(w.length)document.getElementById('mist').onclick=()=>run({pool:w,mode:'practice',label:'My mistakes'});
+  upd()}
+
+function run(cfg){const qs=shuffle(cfg.pool).map(q=>({...q,o:q.tf?['True','False']:shuffle(q.opts),pick:null})),exam=cfg.mode==='exam',t0=Date.now();let k=0;
+  const clock=()=>{const s=Math.floor((Date.now()-t0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  clearInterval(timer);if(exam)timer=setInterval(()=>{const c=document.getElementById('clk');if(c)c.textContent=clock()},1000);
+  const mark=q=>{q.pick===q.ans?delete S.wrong[q.id]:S.wrong[q.id]=1};
+  function show(focus){const q=qs[k],last=k===qs.length-1;
+    app.innerHTML=`<div class="wrap stage"><div class="row" style="justify-content:space-between"><b>Question ${k+1} of ${qs.length}</b><span class="muted">${cfg.label}${exam?` <span id="clk" style="margin-left:14px">${clock()}</span>`:''}</span></div><div class="prog"><i style="width:${(k+1)/qs.length*100}%"></i></div>
+    <h2 id="qh" tabindex="-1" style="outline:0">${q.tf?'True or false: ':''}${esc(q.q)}</h2><div style="margin-top:20px">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><b>${'ABCD'[j]}</b><span>${esc(o)}</span></button>`).join('')}</div><div id="fb" role="status"></div>
+    <div class="row" style="margin-top:20px">${exam&&k?'<button class="btn line" id="back">Previous</button>':''}<button class="btn" id="next">${last?'See my result':'Next question'}</button><button class="btn line" id="quit">${exam?'Leave exam':'Leave quiz'}</button></div></div>`;
+    const os=[...app.querySelectorAll('.opt')],nx=document.getElementById('next');
+    const paint=()=>{if(exam){os.forEach((b,j)=>{const p=q.o[j]===q.pick;b.classList.toggle('pick',p);b.setAttribute('aria-pressed',p)});return}
+      if(q.pick==null){nx.disabled=true;return}
+      nx.disabled=false;os.forEach((b,j)=>{b.disabled=true;const o=q.o[j];if(o===q.ans){b.classList.add('ok');b.insertAdjacentHTML('beforeend','<em>Correct</em>')}else if(o===q.pick){b.classList.add('no');b.insertAdjacentHTML('beforeend','<em>Your answer</em>')}});
+      document.getElementById('fb').innerHTML=`<div class="eg"><b>${q.pick===q.ans?'Correct.':'Not quite.'}</b> ${q.pick===q.ans?'':`The answer is “${esc(q.ans)}”. `}${esc(q.why)}<br><span class="muted">Notes: topic ${TOPICS[q.t].no}, ${esc(TOPICS[q.t].notes[q.sec][0])}</span></div>`};
+    const choose=j=>{if(!q.o[j]||(!exam&&q.pick!=null))return;q.pick=q.o[j];if(!exam){mark(q);save()}paint();if(!exam)nx.focus({preventScroll:true})};
+    os.forEach((b,j)=>b.onclick=()=>choose(j));
+    nx.onclick=()=>{if(last)end();else{k++;show(true)}};
+    const bk=document.getElementById('back');if(bk)bk.onclick=()=>{k--;show(true)};
+    document.getElementById('quit').onclick=()=>{stop();quizSetup();window.scrollTo(0,0)};
+    keys=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const j='abcd'.indexOf(e.key.toLowerCase());if(j>-1&&e.key.length===1)choose(j)};
+    paint();if(focus){window.scrollTo(0,0);document.getElementById('qh').focus({preventScroll:true})}}
+  function end(){const time=clock();stop();if(exam)qs.forEach(mark);const right=qs.filter(q=>q.pick===q.ans).length,pc=Math.round(right/qs.length*100);
+    if(cfg.ti!=null)S.best[cfg.ti]=Math.max(S.best[cfg.ti]||0,pc);save();
+    const by=TOPICS.map((t,i)=>{const a=qs.filter(q=>q.t===i);return{i,n:a.length,r:a.filter(q=>q.pick===q.ans).length}}).filter(x=>x.n);
+    const miss=qs.filter(q=>q.pick!==q.ans);
+    app.innerHTML=`<div class="wrap stage"><h1 id="qh" tabindex="-1" style="outline:0">Your result</h1><p class="score">${right}/${qs.length}</p><p>${pc}% correct${exam?` in ${time}`:''}. ${miss.length?'Read the explanations below, then practise your mistakes.':'Every answer was right.'}</p>
+    <div class="row">${miss.length?'<button class="btn" id="redo">Practise these mistakes</button>':''}<button class="btn line" id="new">New quiz</button></div>
+    ${by.length>1?`<h2 style="margin-top:36px">By topic</h2>${by.map(x=>`<div class="res"><a href="#topic-${x.i+1}">${TOPICS[x.i].no}. ${TOPICS[x.i].short}</a><div class="prog"><i style="width:${x.r/x.n*100}%"></i></div><span>${x.r}/${x.n}</span></div>`).join('')}`:''}
+    <h2 style="margin-top:36px">Answers</h2>${qs.map((q,j)=>{const ok=q.pick===q.ans;return `<details ${ok?'':'open'}><summary>${j+1}. ${esc(q.q)} <span style="color:var(--${ok?'ok':'no'})">${ok?'Correct':'Wrong'}</span></summary><p>${ok?'':`Your answer: ${q.pick?esc(q.pick):'not answered'}<br>`}<b>Answer: ${esc(q.ans)}</b><br>${esc(q.why)}</p></details>`}).join('')}</div>`;
+    window.scrollTo(0,0);document.getElementById('qh').focus({preventScroll:true});
+    if(miss.length)document.getElementById('redo').onclick=()=>run({pool:miss,mode:'practice',label:'My mistakes'});
+    document.getElementById('new').onclick=()=>{quizSetup();window.scrollTo(0,0)}}
+  show(true)}
+const stop=()=>{clearInterval(timer);keys=null};
+addEventListener('keydown',e=>keys&&keys(e));
+
+/* FLASHCARDS */
+let deckT='all';
+function cards(){
+  const all=CARDS.flatMap((c,t)=>c.map((x,j)=>({id:t+'-'+j,t,f:x[0],b:x[1]}))).filter(c=>deckT==='all'||c.t===+deckT);
+  let q=shuffle(all.filter(c=>!S.known[c.id])),back=false;
+  app.innerHTML=`<div class="wrap stage"><h1>Flashcards</h1><p><label for="dk">Topic</label> <select id="dk" style="min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);max-width:100%"><option value="all">All topics</option>${TOPICS.map((t,i)=>`<option value="${i}" ${deckT===String(i)?'selected':''}>${t.no}. ${t.short}</option>`).join('')}</select></p><div id="fc"></div></div>`;
+  document.getElementById('dk').onchange=e=>{deckT=e.target.value;cards()};
+  const box=document.getElementById('fc');
+  function draw(){const known=all.filter(c=>S.known[c.id]).length;
+    if(!q.length){box.innerHTML=`<h2 style="margin:28px 0 12px">You know all ${all.length} cards here</h2><button class="btn" id="rs">Study them again</button>`;document.getElementById('rs').onclick=()=>{all.forEach(c=>delete S.known[c.id]);save();cards()};return}
+    const c=q[0];box.innerHTML=`<p class="muted">${known} of ${all.length} known. Topic ${TOPICS[c.t].no}: ${TOPICS[c.t].short}</p><button class="card ${back?'back':''}" id="cd" aria-live="polite">${esc(back?c.b:c.f)}</button><div class="row" style="margin-top:16px">${back?'<button class="btn" id="yes">I knew it</button><button class="btn line" id="nah">Show me again later</button>':'<button class="btn" id="fl">Show meaning</button>'}</div>`;
+    const fl=()=>{back=!back;draw();document.getElementById(back?'yes':'fl').focus({preventScroll:true})};
+    document.getElementById('cd').onclick=fl;
+    if(back){document.getElementById('yes').onclick=()=>{S.known[c.id]=1;save();q.shift();back=false;draw()};document.getElementById('nah').onclick=()=>{q.push(q.shift());back=false;draw()}}else document.getElementById('fl').onclick=fl}
+  draw()}
+
+/* ROUTES */
+function route(){stop();const h=location.hash.slice(1)||'home',m=h.match(/^topic-([1-9]|1[0-2])$/);
+  if(m)topic(m[1]-1);else if(h==='quiz')quizSetup();else if(h==='cards')cards();else if(h==='calc')calc();else home();
+  document.title=(m?TOPICS[m[1]-1].title:h==='quiz'?'Quiz':h==='cards'?'Flashcards':h==='calc'?'Calculations':'Systems Analysis and Design')+' | IMS611 revision';
+  document.querySelectorAll('nav a').forEach(a=>{const x=a.hash.slice(1);(x===h||(x==='home'&&!['quiz','cards','calc'].includes(h)))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  const up=()=>window.scrollTo({top:0,behavior:'instant'});up();requestAnimationFrame(up)}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('hashchange',route);
+document.querySelector('nav a[href="#quiz"]').onclick=()=>{if(location.hash==='#quiz')route()};
+const rb=document.getElementById('reset');let armed=0;
+rb.onclick=()=>{if(!armed){armed=1;rb.textContent='Press again to clear everything';setTimeout(()=>{armed=0;rb.textContent='Clear my progress'},4000);return}S={done:{},best:{},wrong:{},known:{},text:{}};save();armed=0;rb.textContent='Clear my progress';route()};
+route();
+}
+</script>
+</body>
+</html>
